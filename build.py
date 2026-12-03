@@ -488,13 +488,13 @@ parts.append(text(1177, 5910, 156, 38, "connect",
 
 # footer
 parts.append('<div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>')
-parts.append(text(96, 6895, 356, 202, "НА<br>СВЯЗИ",
-    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;z-index:2;width:max-content;height:auto;",
+parts.append(text(96, 6845, 356, 202, "НА<br>СВЯЗИ",
+    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;z-index:5;width:max-content;height:auto;",
     tag="h2", attrs='id="contacts"'))
-parts.append(text(560, 7021, 628, 76,
+parts.append(text(560, 6971, 628, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
-    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;"))
-parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7115px;width:267.35px;height:228.69px">')
+    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;z-index:5;"))
+parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7205px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">')
 parts.append(f'<img alt="" src="assets/{A["starF2"]}" style="position:absolute;left:1221px;top:6729px;width:256.69px;height:265.4px">')
 
 html = f'''<!DOCTYPE html>
