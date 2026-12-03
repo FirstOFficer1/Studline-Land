@@ -119,7 +119,7 @@
 <body>
 <header id="mnav" aria-label="Мобильная навигация">
   <div class="mnav-bar">
-    <a class="mnav-logo" href="#">studline</a>
+    <a class="mnav-logo nav-home" href="/" title="Наверх">studline</a>
     <button type="button" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel">Меню</button>
   </div>
   <nav id="mnav-panel">
@@ -143,9 +143,9 @@
   <span style="position:absolute;left:29px;top:11px;width:105px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#D40436">Контакты</span>
   <img alt="" src="assets/5dc5cf2b-584d-49e3-947f-bf8a7513d23d.svg" style="position:absolute;left:149px;top:18px;width:17px;height:16.5px;transform:rotate(180deg)">
 </a>
-<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
+<a class="nav-home" href="/" title="Наверх" aria-label="studline — наверх" style="position:absolute;left:119px;top:32px;width:166.64px;height:29px;display:block">
   <img alt="studline" src="assets/cb62c520-6a85-4169-95f7-3726bb218bb1.svg" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
-</div>
+</a>
 </header>
 <div id="stage">
 <main id="page">
@@ -433,6 +433,28 @@
   function lockPageScroll() {
     if (page && page.scrollTop) page.scrollTop = 0;
   }
+  function clearHash() {
+    if (!location.hash) return;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function goHome(e) {
+    if (e) e.preventDefault();
+    lockPageScroll();
+    clearHash();
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+    clearHash();
+    if (panel) {
+      panel.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+  function clearHashIfTop() {
+    if ((window.scrollY || window.pageYOffset || 0) < 2) clearHash();
+  }
   function fit() {
     var cw = document.documentElement.clientWidth || window.innerWidth;
     var s = Math.min(1, cw / 1440);
@@ -450,7 +472,13 @@
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('hashchange', lockPageScroll);
-  window.addEventListener('scroll', lockPageScroll, {passive: true});
+  window.addEventListener('scroll', function () {
+    lockPageScroll();
+    clearHashIfTop();
+  }, {passive: true});
+  document.querySelectorAll('.nav-home').forEach(function (a) {
+    a.addEventListener('click', goHome);
+  });
   document.querySelectorAll('#topnav a[href^="#"], #mnav-panel a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function () {
       // hash nav can scroll #page before paint; reset now and after smooth scroll
