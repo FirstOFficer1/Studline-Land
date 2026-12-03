@@ -536,12 +536,12 @@ html = f'''<!DOCTYPE html>
   #topnav {{
     position: fixed;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
     width: 1440px;
     height: 94px;
     z-index: 1000;
     pointer-events: none;
+    transform-origin: top left;
   }}
   #topnav > * {{ pointer-events: auto; }}
   #mnav {{
@@ -646,15 +646,22 @@ html = f'''<!DOCTYPE html>
   }}
   function fit() {{
     var cw = document.documentElement.clientWidth || window.innerWidth;
-    var s = Math.min(1, cw / 1440);
-    if (s < 1) {{
-      page.style.transform = 'scale(' + s + ')';
-      page.style.marginLeft = '0';
-      stage.style.height = Math.ceil(PAGE_H * s) + 'px';
+    // Always match viewport width: scale down on mobile, scale up on >1440
+    // so large screens (1920/2560) have no cream/white side letterboxing.
+    var s = cw / 1440;
+    var topnav = document.getElementById('topnav');
+    page.style.transformOrigin = 'top left';
+    page.style.transform = 'scale(' + s + ')';
+    page.style.marginLeft = '0';
+    stage.style.height = Math.ceil(PAGE_H * s) + 'px';
+    if (topnav) {{
+      topnav.style.transform = 'scale(' + s + ')';
+      topnav.style.left = '0';
+    }}
+    if (cw > 900) {{
+      document.documentElement.style.scrollPaddingTop = Math.round(94 * s) + 'px';
     }} else {{
-      page.style.transform = '';
-      page.style.marginLeft = '';
-      stage.style.height = PAGE_H + 'px';
+      document.documentElement.style.scrollPaddingTop = '';
     }}
     lockPageScroll();
   }}
