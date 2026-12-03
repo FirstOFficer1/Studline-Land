@@ -7,7 +7,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500;700&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 94px; }
-  body { margin: 0; background: #FCFBF4; }
+  body { margin: 0; background: #FCFBF4; overflow-x: hidden; }
+  #stage {
+    width: 100%;
+    overflow: hidden;
+  }
   #page {
     position: relative;
     width: 1440px;
@@ -15,6 +19,7 @@
     margin: 0 auto;
     overflow: hidden;
     background: #FCFBF4;
+    transform-origin: top left;
   }
   #topnav {
     position: fixed;
@@ -27,6 +32,58 @@
     pointer-events: none;
   }
   #topnav > * { pointer-events: auto; }
+  #mnav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    background: #D40436;
+    color: #FCFBF4;
+    font-family: Lato, sans-serif;
+  }
+  #mnav .mnav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 14px;
+    gap: 12px;
+  }
+  #mnav .mnav-logo {
+    color: #FCFBF4;
+    text-decoration: none;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+  }
+  #mnav-toggle {
+    border: 1px solid #FCFBF4;
+    background: transparent;
+    color: #FCFBF4;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #mnav-panel {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 14px 16px;
+    background: #D40436;
+    border-top: 1px solid rgba(252,251,244,0.25);
+  }
+  #mnav-panel.open { display: flex; }
+  #mnav-panel a {
+    color: #FCFBF4;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(252,251,244,0.15);
+  }
+  #mnav-panel a:last-child { border-bottom: 0; }
   .mark { position: absolute; }
   .mark img { position: absolute; left: 18%; top: 16%; width: 64%; height: 68%; object-fit: contain; }
   .mark .c { position: absolute; width: 22%; height: 26%; }
@@ -38,9 +95,46 @@
   .mark .bl { left: 0; bottom: 0; transform: scaleY(-1); }
   .mark .br { right: 0; bottom: 0; transform: scale(-1); }
   button, a { font: inherit; }
+  @media (max-width: 900px) {
+    html { scroll-padding-top: 56px; }
+    #topnav { display: none; }
+    #mnav { display: block; }
+    #stage { margin-top: 56px; }
+  }
 </style>
 </head>
 <body>
+<header id="mnav" aria-label="Мобильная навигация">
+  <div class="mnav-bar">
+    <a class="mnav-logo" href="#">studline</a>
+    <button type="button" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel">Меню</button>
+  </div>
+  <nav id="mnav-panel">
+    <a href="#tasks">О нас</a>
+    <a href="#directions">Направления</a>
+    <a href="#reports">Репортажи</a>
+    <a href="#team">Команда</a>
+    <a href="#connect">Connect</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+<header id="topnav" aria-label="Основная навигация">
+<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>
+<a href="#tasks" style="position:absolute;left:379px;top:32px;width:61px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">О нас</a>
+<a href="#directions" style="position:absolute;left:482px;top:32px;width:142px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Направления</a>
+<a href="#reports" style="position:absolute;left:680px;top:32px;width:120px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Репортажи</a>
+<a href="#team" style="position:absolute;left:850px;top:32px;width:96px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Команда</a>
+<a href="#connect" style="position:absolute;left:992px;top:32px;width:87px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Connect</a>
+<a href="#contacts" style="position:absolute;left:1171px;top:21px;width:188px;height:52px;text-decoration:none">
+  <span style="position:absolute;inset:0;background:#FCFBF4;border:0.955px solid #D40436;border-radius:22.915px;box-sizing:border-box"></span>
+  <span style="position:absolute;left:29px;top:11px;width:105px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#D40436">Контакты</span>
+  <img alt="" src="assets/5dc5cf2b-584d-49e3-947f-bf8a7513d23d.svg" style="position:absolute;left:149px;top:18px;width:17px;height:16.5px;transform:rotate(180deg)">
+</a>
+<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
+  <img alt="studline" src="assets/cb62c520-6a85-4169-95f7-3726bb218bb1.svg" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
+</div>
+</header>
+<div id="stage">
 <main id="page">
 <div  style="position:absolute;left:-53.87px;top:90px;width:384.76px;height:256.56px;overflow:hidden;"><img alt="" src="assets/ce134d3c-b272-4ecb-8b13-2999199f0d29.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
 <div  style="position:absolute;left:331px;top:90px;width:389px;height:261px;overflow:hidden;"><img alt="" src="assets/d5935ae8-0650-46e1-a745-bab9bbb73cb4.jpg" style="position:absolute;left:-0.04%;top:0;width:100.09%;height:111.88%;max-width:none;"></div>
@@ -61,22 +155,6 @@
 <div style="position:absolute;left:0;top:282px;width:1440px;height:587px;background:linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 100%)"></div>
 <div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:rgba(47,45,36,0.4);filter:blur(2px)"></div>
 <div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:radial-gradient(61.22% 61.22% at 50% 50%, rgba(47,45,36,0) 48.56%, rgba(47,45,36,0.64) 100%);filter:blur(2px)"></div>
-<header id="topnav" aria-label="Основная навигация">
-<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>
-<a href="#tasks" style="position:absolute;left:379px;top:32px;width:61px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">О нас</a>
-<a href="#directions" style="position:absolute;left:482px;top:32px;width:142px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Направления</a>
-<a href="#reports" style="position:absolute;left:680px;top:32px;width:120px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Репортажи</a>
-<a href="#team" style="position:absolute;left:850px;top:32px;width:96px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Команда</a>
-<a href="#connect" style="position:absolute;left:992px;top:32px;width:87px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Connect</a>
-<a href="#contacts" style="position:absolute;left:1171px;top:21px;width:188px;height:52px;text-decoration:none">
-  <span style="position:absolute;inset:0;background:#FCFBF4;border:0.955px solid #D40436;border-radius:22.915px;box-sizing:border-box"></span>
-  <span style="position:absolute;left:29px;top:11px;width:105px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#D40436">Контакты</span>
-  <img alt="" src="assets/5dc5cf2b-584d-49e3-947f-bf8a7513d23d.svg" style="position:absolute;left:149px;top:18px;width:17px;height:16.5px;transform:rotate(180deg)">
-</a>
-<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
-  <img alt="studline" src="assets/cb62c520-6a85-4169-95f7-3726bb218bb1.svg" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
-</div>
-</header>
 <div class="mark" style="left:76px;top:645px;width:81px;height:72.03px;transform:rotate(-17.9deg);--c:#C0EAE8">
       <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
       <img alt="" src="assets/bb51ac68-d8d9-4f7a-be63-388ec9308753.svg">
@@ -326,10 +404,46 @@
 </button>
 <p  style="position:absolute;left:1177px;top:5910px;width:156px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-transform:uppercase;">connect</p>
 <div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>
-<h2 id="contacts" style="position:absolute;left:96px;top:6895px;width:max-content;height:auto;margin:0;padding:0;border:0;font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:100.843px;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;z-index:2;">НА<br>СВЯЗИ</h2>
+<h2 id="contacts" style="position:absolute;left:96px;top:6895px;width:max-content;height:auto;margin:0;padding:0;border:0;font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;z-index:2;">НА<br>СВЯЗИ</h2>
 <p  style="position:absolute;left:560px;top:7021px;width:628px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;">Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.</p>
 <img alt="" src="assets/975f737c-bfcf-4c2f-8e4c-560392cce64a.svg" style="position:absolute;left:-31px;top:7115px;width:267.35px;height:228.69px">
 <img alt="" src="assets/2d88234f-ea7c-441e-9cab-3b9f7e972d79.svg" style="position:absolute;left:1221px;top:6729px;width:256.69px;height:265.4px">
 </main>
+</div>
+<script>
+(function () {
+  var page = document.getElementById('page');
+  var stage = document.getElementById('stage');
+  var toggle = document.getElementById('mnav-toggle');
+  var panel = document.getElementById('mnav-panel');
+  function fit() {
+    var cw = document.documentElement.clientWidth || window.innerWidth;
+    var s = Math.min(1, cw / 1440);
+    if (s < 1) {
+      page.style.transform = 'scale(' + s + ')';
+      page.style.marginLeft = '0';
+      stage.style.height = (7229 * s) + 'px';
+    } else {
+      page.style.transform = '';
+      page.style.marginLeft = '';
+      stage.style.height = '';
+    }
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (toggle && panel) {
+    toggle.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    panel.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        panel.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+})();
+</script>
 </body>
 </html>

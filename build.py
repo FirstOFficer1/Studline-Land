@@ -191,9 +191,9 @@ parts.append(text(227, 604, 986, 139,
     "Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.",
     "font-family:Lato,sans-serif;font-weight:400;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-align:center;align-items:center;"))
 
-# fixed top nav (stays visible after anchor clicks)
-parts.append('<header id="topnav" aria-label="Основная навигация">')
-parts.append('<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>')
+# fixed top nav lives outside #page (see html shell below)
+nav_bits = ['<header id="topnav" aria-label="Основная навигация">']
+nav_bits.append('<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>')
 nav = [
     ("О нас", 379, 61, "#tasks"),
     ("Направления", 482, 142, "#directions"),
@@ -202,19 +202,20 @@ nav = [
     ("Connect", 992, 87, "#connect"),
 ]
 for label, left, w, href in nav:
-    parts.append(
+    nav_bits.append(
         f'<a href="{href}" style="position:absolute;left:{left}px;top:32px;width:{w}px;height:29px;display:flex;align-items:flex-end;'
         f'font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">{label}</a>'
     )
-parts.append(f'''<a href="#contacts" style="position:absolute;left:1171px;top:21px;width:188px;height:52px;text-decoration:none">
+nav_bits.append(f'''<a href="#contacts" style="position:absolute;left:1171px;top:21px;width:188px;height:52px;text-decoration:none">
   <span style="position:absolute;inset:0;background:#FCFBF4;border:0.955px solid #D40436;border-radius:22.915px;box-sizing:border-box"></span>
   <span style="position:absolute;left:29px;top:11px;width:105px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#D40436">Контакты</span>
   <img alt="" src="assets/{A["arrow"]}" style="position:absolute;left:149px;top:18px;width:17px;height:16.5px;transform:rotate(180deg)">
 </a>''')
-parts.append(f'''<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
+nav_bits.append(f'''<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
   <img alt="studline" src="assets/{A["logo"]}" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
 </div>''')
-parts.append('</header>')
+nav_bits.append('</header>')
+nav_html = "\n".join(nav_bits)
 
 # BLOCK 2
 parts.append('<div id="tasks" style="position:absolute;left:0;top:857px;width:1px;height:1px"></div>')
@@ -488,7 +489,7 @@ parts.append(text(1177, 5910, 156, 38, "connect",
 # footer
 parts.append('<div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>')
 parts.append(text(96, 6895, 356, 202, "НА<br>СВЯЗИ",
-    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:100.843px;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;z-index:2;width:max-content;height:auto;",
+    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;z-index:2;width:max-content;height:auto;",
     tag="h2", attrs='id="contacts"'))
 parts.append(text(560, 7021, 628, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
@@ -505,7 +506,8 @@ html = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500;700&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
 <style>
   html {{ scroll-behavior: smooth; scroll-padding-top: 94px; }}
-  body {{ margin: 0; background: #FCFBF4; }}
+  body {{ margin: 0; background: #FCFBF4; overflow-x: hidden; }}
+  #stage {{ width: 100%; overflow: hidden; }}
   #page {{
     position: relative;
     width: 1440px;
@@ -513,6 +515,7 @@ html = f'''<!DOCTYPE html>
     margin: 0 auto;
     overflow: hidden;
     background: #FCFBF4;
+    transform-origin: top left;
   }}
   #topnav {{
     position: fixed;
@@ -525,6 +528,34 @@ html = f'''<!DOCTYPE html>
     pointer-events: none;
   }}
   #topnav > * {{ pointer-events: auto; }}
+  #mnav {{
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1100;
+    background: #D40436;
+    color: #FCFBF4;
+    font-family: Lato, sans-serif;
+  }}
+  #mnav .mnav-bar {{
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; padding: 0 14px; gap: 12px;
+  }}
+  #mnav .mnav-logo {{ color: #FCFBF4; text-decoration: none; font-size: 20px; letter-spacing: 0.04em; font-weight: 700; }}
+  #mnav-toggle {{
+    border: 1px solid #FCFBF4; background: transparent; color: #FCFBF4;
+    border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer;
+  }}
+  #mnav-panel {{
+    display: none; flex-direction: column; padding: 8px 14px 16px;
+    background: #D40436; border-top: 1px solid rgba(252,251,244,0.25);
+  }}
+  #mnav-panel.open {{ display: flex; }}
+  #mnav-panel a {{
+    color: #FCFBF4; text-decoration: none; font-size: 18px; padding: 12px 0;
+    border-bottom: 1px solid rgba(252,251,244,0.15);
+  }}
+  #mnav-panel a:last-child {{ border-bottom: 0; }}
   .mark {{ position: absolute; }}
   .mark img {{ position: absolute; left: 18%; top: 16%; width: 64%; height: 68%; object-fit: contain; }}
   .mark .c {{ position: absolute; width: 22%; height: 26%; }}
@@ -536,12 +567,70 @@ html = f'''<!DOCTYPE html>
   .mark .bl {{ left: 0; bottom: 0; transform: scaleY(-1); }}
   .mark .br {{ right: 0; bottom: 0; transform: scale(-1); }}
   button, a {{ font: inherit; }}
+  @media (max-width: 900px) {{
+    html {{ scroll-padding-top: 56px; }}
+    #topnav {{ display: none; }}
+    #mnav {{ display: block; }}
+    #stage {{ margin-top: 56px; }}
+  }}
 </style>
 </head>
 <body>
+<header id="mnav" aria-label="Мобильная навигация">
+  <div class="mnav-bar">
+    <a class="mnav-logo" href="#">studline</a>
+    <button type="button" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel">Меню</button>
+  </div>
+  <nav id="mnav-panel">
+    <a href="#tasks">О нас</a>
+    <a href="#directions">Направления</a>
+    <a href="#reports">Репортажи</a>
+    <a href="#team">Команда</a>
+    <a href="#connect">Connect</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+{nav_html}
+<div id="stage">
 <main id="page">
 {chr(10).join(parts)}
 </main>
+</div>
+<script>
+(function () {{
+  var page = document.getElementById('page');
+  var stage = document.getElementById('stage');
+  var toggle = document.getElementById('mnav-toggle');
+  var panel = document.getElementById('mnav-panel');
+  function fit() {{
+    var cw = document.documentElement.clientWidth || window.innerWidth;
+    var s = Math.min(1, cw / 1440);
+    if (s < 1) {{
+      page.style.transform = 'scale(' + s + ')';
+      page.style.marginLeft = '0';
+      stage.style.height = (7229 * s) + 'px';
+    }} else {{
+      page.style.transform = '';
+      page.style.marginLeft = '';
+      stage.style.height = '';
+    }}
+  }}
+  fit();
+  window.addEventListener('resize', fit);
+  if (toggle && panel) {{
+    toggle.addEventListener('click', function () {{
+      var open = panel.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }});
+    panel.querySelectorAll('a').forEach(function (a) {{
+      a.addEventListener('click', function () {{
+        panel.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }});
+    }});
+  }}
+}})();
+</script>
 </body>
 </html>
 '''
