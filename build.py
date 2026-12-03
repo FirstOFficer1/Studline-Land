@@ -494,7 +494,7 @@ parts.append(text(96, 6845, 356, 202, "НА<br>СВЯЗИ",
 parts.append(text(560, 6971, 628, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;z-index:5;"))
-parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7130px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">')
+parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7167px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">')
 parts.append(f'<img alt="" src="assets/{A["starF2"]}" style="position:absolute;left:1221px;top:6729px;width:256.69px;height:265.4px">')
 
 html = f'''<!DOCTYPE html>
