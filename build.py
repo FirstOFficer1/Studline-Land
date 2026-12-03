@@ -487,8 +487,8 @@ parts.append(text(1177, 5910, 156, 38, "connect",
 
 # footer
 parts.append('<div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>')
-parts.append(text(96, 6895, 362, 202, "НА<br>СВЯЗИ",
-    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:100.843px;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;z-index:2;",
+parts.append(text(96, 6895, 356, 202, "НА<br>СВЯЗИ",
+    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:100.843px;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;z-index:2;width:max-content;height:auto;",
     tag="h2", attrs='id="contacts"'))
 parts.append(text(560, 7021, 628, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
