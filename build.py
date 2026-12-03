@@ -211,9 +211,9 @@ nav_bits.append(f'''<a href="#contacts" style="position:absolute;left:1171px;top
   <span style="position:absolute;left:29px;top:11px;width:105px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#D40436">Контакты</span>
   <img alt="" src="assets/{A["arrow"]}" style="position:absolute;left:149px;top:18px;width:17px;height:16.5px;transform:rotate(180deg)">
 </a>''')
-nav_bits.append(f'''<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
+nav_bits.append(f'''<a class="nav-home" href="/" title="Наверх" aria-label="studline — наверх" style="position:absolute;left:119px;top:32px;width:166.64px;height:29px;display:block">
   <img alt="studline" src="assets/{A["logo"]}" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
-</div>''')
+</a>''')
 nav_bits.append('</header>')
 nav_html = "\n".join(nav_bits)
 
@@ -594,7 +594,7 @@ html = f'''<!DOCTYPE html>
 <body>
 <header id="mnav" aria-label="Мобильная навигация">
   <div class="mnav-bar">
-    <a class="mnav-logo" href="#">studline</a>
+    <a class="mnav-logo nav-home" href="/" title="Наверх">studline</a>
     <button type="button" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel">Меню</button>
   </div>
   <nav id="mnav-panel">
@@ -622,6 +622,28 @@ html = f'''<!DOCTYPE html>
   function lockPageScroll() {{
     if (page && page.scrollTop) page.scrollTop = 0;
   }}
+  function clearHash() {{
+    if (!location.hash) return;
+    history.replaceState(null, '', location.pathname + location.search);
+  }}
+  function goHome(e) {{
+    if (e) e.preventDefault();
+    lockPageScroll();
+    clearHash();
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+    clearHash();
+    if (panel) {{
+      panel.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }}
+  }}
+  function clearHashIfTop() {{
+    if ((window.scrollY || window.pageYOffset || 0) < 2) clearHash();
+  }}
   function fit() {{
     var cw = document.documentElement.clientWidth || window.innerWidth;
     var s = Math.min(1, cw / 1440);
@@ -639,7 +661,13 @@ html = f'''<!DOCTYPE html>
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('hashchange', lockPageScroll);
-  window.addEventListener('scroll', lockPageScroll, {{passive: true}});
+  window.addEventListener('scroll', function () {{
+    lockPageScroll();
+    clearHashIfTop();
+  }}, {{passive: true}});
+  document.querySelectorAll('.nav-home').forEach(function (a) {{
+    a.addEventListener('click', goHome);
+  }});
   document.querySelectorAll('#topnav a[href^="#"], #mnav-panel a[href^="#"]').forEach(function (a) {{
     a.addEventListener('click', function () {{
       lockPageScroll();
