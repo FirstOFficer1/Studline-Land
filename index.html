@@ -19,7 +19,7 @@
   }
   #stage {
     width: 100%;
-    overflow: hidden;
+    overflow: clip;
     background: #FCFBF4;
     min-height: 100%;
   }
@@ -28,7 +28,9 @@
     width: 1440px;
     height: 7229px;
     margin: 0 auto;
-    overflow: hidden;
+    /* clip (not hidden): overflow:hidden still allows hash-nav to scroll #page
+       when absolute children (footer doodle) extend past 7229 → cream underfold */
+    overflow: clip;
     background: #FCFBF4;
     transform-origin: top left;
   }
@@ -423,25 +425,43 @@
 </div>
 <script>
 (function () {
+  var PAGE_H = 7229;
   var page = document.getElementById('page');
   var stage = document.getElementById('stage');
   var toggle = document.getElementById('mnav-toggle');
   var panel = document.getElementById('mnav-panel');
+  function lockPageScroll() {
+    if (page && page.scrollTop) page.scrollTop = 0;
+  }
   function fit() {
     var cw = document.documentElement.clientWidth || window.innerWidth;
     var s = Math.min(1, cw / 1440);
     if (s < 1) {
       page.style.transform = 'scale(' + s + ')';
       page.style.marginLeft = '0';
-      stage.style.height = Math.ceil(7229 * s) + 'px';
+      stage.style.height = Math.ceil(PAGE_H * s) + 'px';
     } else {
       page.style.transform = '';
       page.style.marginLeft = '';
-      stage.style.height = '7229px';
+      stage.style.height = PAGE_H + 'px';
     }
+    lockPageScroll();
   }
   fit();
   window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', lockPageScroll);
+  window.addEventListener('scroll', lockPageScroll, {passive: true});
+  document.querySelectorAll('#topnav a[href^="#"], #mnav-panel a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      // hash nav can scroll #page before paint; reset now and after smooth scroll
+      lockPageScroll();
+      requestAnimationFrame(lockPageScroll);
+      setTimeout(lockPageScroll, 0);
+      setTimeout(lockPageScroll, 100);
+      setTimeout(lockPageScroll, 400);
+      setTimeout(lockPageScroll, 900);
+    });
+  });
   if (toggle && panel) {
     toggle.addEventListener('click', function () {
       var open = panel.classList.toggle('open');
