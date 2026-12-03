@@ -6,11 +6,22 @@
 <title>STUDLINE</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500;700&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
 <style>
-  html { scroll-behavior: smooth; scroll-padding-top: 94px; }
-  body { margin: 0; background: #FCFBF4; overflow-x: hidden; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 94px;
+    background: #FCFBF4;
+  }
+  body {
+    margin: 0;
+    background: #FCFBF4;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
   #stage {
     width: 100%;
     overflow: hidden;
+    background: #FCFBF4;
+    min-height: 100%;
   }
   #page {
     position: relative;
@@ -406,7 +417,7 @@
 <div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>
 <h2 id="contacts" style="position:absolute;left:96px;top:6845px;width:max-content;height:auto;margin:0;padding:0;border:0;font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;z-index:5;">НА<br>СВЯЗИ</h2>
 <p  style="position:absolute;left:560px;top:6971px;width:628px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;z-index:5;">Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.</p>
-<img alt="" src="assets/975f737c-bfcf-4c2f-8e4c-560392cce64a.svg" style="position:absolute;left:-31px;top:7205px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">
+<img alt="" src="assets/975f737c-bfcf-4c2f-8e4c-560392cce64a.svg" style="position:absolute;left:-31px;top:7130px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">
 <img alt="" src="assets/2d88234f-ea7c-441e-9cab-3b9f7e972d79.svg" style="position:absolute;left:1221px;top:6729px;width:256.69px;height:265.4px">
 </main>
 </div>
@@ -422,11 +433,11 @@
     if (s < 1) {
       page.style.transform = 'scale(' + s + ')';
       page.style.marginLeft = '0';
-      stage.style.height = (7229 * s) + 'px';
+      stage.style.height = Math.ceil(7229 * s) + 'px';
     } else {
       page.style.transform = '';
       page.style.marginLeft = '';
-      stage.style.height = '';
+      stage.style.height = '7229px';
     }
   }
   fit();

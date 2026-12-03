@@ -494,7 +494,7 @@ parts.append(text(96, 6845, 356, 202, "НА<br>СВЯЗИ",
 parts.append(text(560, 6971, 628, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;z-index:5;"))
-parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7205px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">')
+parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7130px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">')
 parts.append(f'<img alt="" src="assets/{A["starF2"]}" style="position:absolute;left:1221px;top:6729px;width:256.69px;height:265.4px">')
 
 html = f'''<!DOCTYPE html>
@@ -505,9 +505,23 @@ html = f'''<!DOCTYPE html>
 <title>STUDLINE</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500;700&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
 <style>
-  html {{ scroll-behavior: smooth; scroll-padding-top: 94px; }}
-  body {{ margin: 0; background: #FCFBF4; overflow-x: hidden; }}
-  #stage {{ width: 100%; overflow: hidden; }}
+  html {{
+    scroll-behavior: smooth;
+    scroll-padding-top: 94px;
+    background: #FCFBF4;
+  }}
+  body {{
+    margin: 0;
+    background: #FCFBF4;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }}
+  #stage {{
+    width: 100%;
+    overflow: hidden;
+    background: #FCFBF4;
+    min-height: 100%;
+  }}
   #page {{
     position: relative;
     width: 1440px;
@@ -608,11 +622,11 @@ html = f'''<!DOCTYPE html>
     if (s < 1) {{
       page.style.transform = 'scale(' + s + ')';
       page.style.marginLeft = '0';
-      stage.style.height = (7229 * s) + 'px';
+      stage.style.height = Math.ceil(7229 * s) + 'px';
     }} else {{
       page.style.transform = '';
       page.style.marginLeft = '';
-      stage.style.height = '';
+      stage.style.height = '7229px';
     }}
   }}
   fit();
