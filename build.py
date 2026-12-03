@@ -218,8 +218,8 @@ parts.append(f'''<div style="position:absolute;left:119px;top:32px;width:166.64p
 # BLOCK 2
 parts.append('<div id="tasks" style="position:absolute;left:0;top:857px;width:1px;height:1px"></div>')
 parts.append('<div style="position:absolute;left:-4px;top:857px;width:1444px;height:268px;background:#FCFBF4"></div>')
-parts.append(text(122, 888, 675, 156, "Чем мы занимаемся?",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;"))
+parts.append(text(122, 888, 675, 156, "Что мы делаем?",
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.92);transform-origin:left center;"))
 parts.append(text(1096, 902, 240, 38, "СПЕКТР ЗАДАЧ",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;"))
 for top in (1087, 1300, 1515):
@@ -286,7 +286,7 @@ kickers = [
     (567, 2085, 188, "#D40436", "02 / СНИМАТЬ"),
     (973, 2085, 223, "#345856", "03 / СОЗДАВАТЬ"),
     (156, 2409, 203, "#D40436", "04 / ОЖИВЛЯТЬ"),
-    (567, 2409, 275, "#345856", "05 / РАССКАЗЫВАТЬ"),
+    (567, 2409, 320, "#345856", "05 / РАССКАЗЫВАТЬ"),
     (973, 2409, 198, "#D40436", "06 / ГОВОРИТЬ"),
 ]
 for x, y, w, color, label in kickers:
@@ -297,8 +297,8 @@ titles = [
     (567, 2259, 123, 77, "1.2", "center", "ВИДЕО"),
     (973, 2259, 147, 77, "1.2", "center", "ДИЗАЙН"),
     (156, 2581, 300, 77, "1.2", "center", "МОУШН-ДИЗАЙН"),
-    (567, 2547, 280, 96, "0.75", "left", "SMM И КОПИРАЙТИНГ"),
-    (973, 2546, 408, 96, "0.75", "left", "ПОДКАСТЫ И РЕПОРТЕРСТВО"),
+    (567, 2547, 250, 96, "0.85", "left", "SMM И КОПИРАЙТИНГ"),
+    (973, 2546, 200, 96, "0.85", "left", "ПОДКАСТЫ И РЕПОРТЁРСТВО"),
 ]
 for x, y, w, h, lh, align, label in titles:
     align_items = "center" if align == "center" else "flex-start"
@@ -335,7 +335,8 @@ parts.append(f'''<div style="position:absolute;left:906.34px;top:3619px;width:15
 </div>''')
 parts.append('<div style="position:absolute;left:0;top:3012px;width:1432px;height:818px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>')
 parts.append('<div style="position:absolute;left:306px;top:3347px;width:826px;height:609px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>')
-parts.append('<div style="position:absolute;left:288px;top:3419px;width:856px;height:192px;background:#FCFBF4;border-radius:35px;box-shadow:0 4px 8.1px rgba(0,0,0,0.25)"></div>')
+parts.append('<div style="position:absolute;left:220px;top:3140px;width:1000px;height:300px;background:radial-gradient(48% 58% at 50% 48%, rgba(47,45,36,0.97) 0%, rgba(47,45,36,0.88) 38%, rgba(47,45,36,0.35) 68%, rgba(47,45,36,0) 100%);pointer-events:none;z-index:1"></div>')
+parts.append('<div style="position:absolute;left:288px;top:3419px;width:856px;height:192px;background:#FCFBF4;border-radius:35px;box-shadow:0 4px 8.1px rgba(0,0,0,0.25);z-index:2"></div>')
 parts.append(text(310, 3435, 812, 58,
     "Мы поймали тебя! В нашей группе в вк ты можешь найти себя на фотографиях, видео и репортажках с прошедших мероприятий.",
     "font-family:Actay,Inter,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#2F2D24;text-align:center;align-items:center;"))
@@ -357,8 +358,8 @@ parts.append(text(1103, 4032, 237, 38, "достижения",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;"))
 parts.append('<div style="position:absolute;left:102px;top:4115px;width:608px;height:238.959px;background:#FA4C41;border-radius:20px"></div>')
 parts.append('<div style="position:absolute;left:1095px;top:4115px;width:242px;height:238.959px;background:#C0EAE8;border-radius:20px"></div>')
-parts.append(text(122, 4156.13, 522, 176.28, "Studline<br>в цифрах",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:120px;line-height:0.75;letter-spacing:-2.4px;color:#FCFBF4;text-transform:uppercase;"))
+parts.append(text(132, 4168, 500, 160, "Studline<br>в цифрах",
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:96px;line-height:1.05;letter-spacing:-1.92px;color:#FCFBF4;text-transform:uppercase;justify-content:center;"))
 # subscriber glyphs
 for src, x, y, w, h in [
     (A["numD"], 1118.0, 4210.2, 41.1, 71.5),
@@ -404,8 +405,8 @@ for src, x, y, w, h in [
 # The number 249 is the vector artwork above. The text node sits on the same digits.
 parts.append(text(116, 4506.74, 271, 37.21, "фоторепортажей",
     "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;"))
-parts.append(text(608, 4475.4, 273, 74.43, "документальных фильмов",
-    "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;"))
+parts.append(text(602, 4468, 194, 78, "документальных<br>фильмов",
+    "font-family:Actay,Inter,sans-serif;font-size:20px;line-height:1.15;letter-spacing:-0.4px;color:#171717;overflow:hidden;justify-content:flex-start;"))
 parts.append(text(861, 4402.74, 429, 26, "Гран-при — Учитель нашего времени",
     "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#C0EAE8;"))
 parts.append(text(102, 4788.74, 466, 38, "Истории, которые заметили",
@@ -420,16 +421,16 @@ parts.append('<div style="position:absolute;left:0;top:5859.74px;width:1440px;he
 parts.append('<div id="team" style="position:absolute;left:0;top:4855px;width:1px;height:1px"></div>')
 parts.append(f'<img alt="" src="assets/{A["star6"]}" style="position:absolute;left:-86px;top:4855px;width:267.35px;height:228.69px">')
 parts.append(text(98, 4857, 160, 38, "команда",
-    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;"))
-parts.append(text(369, 4928, 701, 130, "НАШИ ЗВЕЗДОЧКИ",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;"))
+    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;z-index:2;"))
+parts.append(text(300, 4910, 840, 220, "НАШИ<br>ЗВЕЗДОЧКИ",
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:120px;line-height:0.92;letter-spacing:-2.4px;color:#D40436;text-align:center;align-items:center;justify-content:flex-start;"))
 parts.append(f'<img alt="" src="assets/{A["v1356"]}" style="position:absolute;left:16px;top:5051.5px;width:357.5px;height:585.5px">')
 parts.append(f'''<div style="position:absolute;left:663px;top:5131px;width:673.788px;height:658.271px;display:flex;align-items:center;justify-content:center">
   <img alt="" src="assets/{A["v1357"]}" style="width:357.5px;height:585.5px;transform:rotate(132.24deg)">
 </div>''')
-parts.append(text(367, 5071, 770, 114,
+parts.append(text(367, 5140, 770, 90,
     "Это ребята, которые делают Studline.<br>Наши руководители и кураторы, которые всегда помогут и ответят на любые вопросы.",
-    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;text-align:center;align-items:center;"))
+    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;text-align:center;align-items:center;justify-content:flex-start;"))
 for src, x in [(A["port1"], 66), (A["port2"], 332), (A["port3"], 598), (A["port4"], 864), (A["port5"], 1130)]:
     parts.append(frame(x, 5230, 242, 322, src))
 names = [
@@ -485,10 +486,10 @@ parts.append(text(1177, 5910, 156, 38, "connect",
 
 # footer
 parts.append('<div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>')
-parts.append(text(96, 6895, 362, 202, "НА СВЯЗИ",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:134.457px;line-height:0.75;letter-spacing:-2.689px;color:#D40436;",
+parts.append(text(96, 6895, 420, 202, "НА<br>СВЯЗИ",
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:120px;line-height:0.9;letter-spacing:-2.4px;color:#D40436;white-space:nowrap;justify-content:flex-start;align-items:flex-start;",
     tag="h2", attrs='id="contacts"'))
-parts.append(text(408, 7021, 780, 76,
+parts.append(text(540, 7021, 650, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;"))
 parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7115px;width:267.35px;height:228.69px">')
