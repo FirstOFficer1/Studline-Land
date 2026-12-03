@@ -166,8 +166,6 @@ parts.append(frame(-54, 826, 361, 254, A["p3041"], radius="20px", extra_img="ins
 parts.append('<div style="position:absolute;left:0;top:282px;width:1440px;height:587px;background:linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 100%)"></div>')
 parts.append('<div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:rgba(47,45,36,0.4);filter:blur(2px)"></div>')
 parts.append('<div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:radial-gradient(61.22% 61.22% at 50% 50%, rgba(47,45,36,0) 48.56%, rgba(47,45,36,0.64) 100%);filter:blur(2px)"></div>')
-parts.append('<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>')
-
 # decorative S + brackets
 marks = [
     (76, 645, 81, 72.03, -17.9, "#C0EAE8", A["s1"]),
@@ -193,7 +191,9 @@ parts.append(text(227, 604, 986, 139,
     "Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.",
     "font-family:Lato,sans-serif;font-weight:400;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-align:center;align-items:center;"))
 
-# nav
+# fixed top nav (stays visible after anchor clicks)
+parts.append('<header id="topnav" aria-label="Основная навигация">')
+parts.append('<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>')
 nav = [
     ("О нас", 379, 61, "#tasks"),
     ("Направления", 482, 142, "#directions"),
@@ -214,6 +214,7 @@ parts.append(f'''<a href="#contacts" style="position:absolute;left:1171px;top:21
 parts.append(f'''<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
   <img alt="studline" src="assets/{A["logo"]}" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
 </div>''')
+parts.append('</header>')
 
 # BLOCK 2
 parts.append('<div id="tasks" style="position:absolute;left:0;top:857px;width:1px;height:1px"></div>')
@@ -405,8 +406,8 @@ for src, x, y, w, h in [
 # The number 249 is the vector artwork above. The text node sits on the same digits.
 parts.append(text(116, 4506.74, 271, 37.21, "фоторепортажей",
     "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;"))
-parts.append(text(602, 4468, 194, 78, "документальных<br>фильмов",
-    "font-family:Actay,Inter,sans-serif;font-size:20px;line-height:1.15;letter-spacing:-0.4px;color:#171717;overflow:hidden;justify-content:flex-start;"))
+parts.append(text(605, 4498, 188, 62, "документальных<br>фильмов",
+    "font-family:Actay,Inter,sans-serif;font-size:16px;line-height:1.25;letter-spacing:-0.32px;color:#171717;box-sizing:border-box;padding:0 8px 20px 0;justify-content:flex-end;"))
 parts.append(text(861, 4402.74, 429, 26, "Гран-при — Учитель нашего времени",
     "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#C0EAE8;"))
 parts.append(text(102, 4788.74, 466, 38, "Истории, которые заметили",
@@ -486,10 +487,10 @@ parts.append(text(1177, 5910, 156, 38, "connect",
 
 # footer
 parts.append('<div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>')
-parts.append(text(96, 6895, 420, 202, "НА<br>СВЯЗИ",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:120px;line-height:0.9;letter-spacing:-2.4px;color:#D40436;white-space:nowrap;justify-content:flex-start;align-items:flex-start;",
+parts.append(text(96, 6895, 362, 202, "НА<br>СВЯЗИ",
+    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:100.843px;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;",
     tag="h2", attrs='id="contacts"'))
-parts.append(text(540, 7021, 650, 76,
+parts.append(text(560, 7021, 628, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;"))
 parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7115px;width:267.35px;height:228.69px">')
@@ -501,9 +502,9 @@ html = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STUDLINE</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500;700&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
 <style>
-  html {{ scroll-behavior: smooth; }}
+  html {{ scroll-behavior: smooth; scroll-padding-top: 94px; }}
   body {{ margin: 0; background: #FCFBF4; }}
   #page {{
     position: relative;
@@ -513,6 +514,17 @@ html = f'''<!DOCTYPE html>
     overflow: hidden;
     background: #FCFBF4;
   }}
+  #topnav {{
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1440px;
+    height: 94px;
+    z-index: 1000;
+    pointer-events: none;
+  }}
+  #topnav > * {{ pointer-events: auto; }}
   .mark {{ position: absolute; }}
   .mark img {{ position: absolute; left: 18%; top: 16%; width: 64%; height: 68%; object-fit: contain; }}
   .mark .c {{ position: absolute; width: 22%; height: 26%; }}
