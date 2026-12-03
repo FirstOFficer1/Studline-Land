@@ -166,8 +166,6 @@ parts.append(frame(-54, 826, 361, 254, A["p3041"], radius="20px", extra_img="ins
 parts.append('<div style="position:absolute;left:0;top:282px;width:1440px;height:587px;background:linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 100%)"></div>')
 parts.append('<div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:rgba(47,45,36,0.4);filter:blur(2px)"></div>')
 parts.append('<div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:radial-gradient(61.22% 61.22% at 50% 50%, rgba(47,45,36,0) 48.56%, rgba(47,45,36,0.64) 100%);filter:blur(2px)"></div>')
-parts.append('<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>')
-
 # decorative S + brackets
 marks = [
     (76, 645, 81, 72.03, -17.9, "#C0EAE8", A["s1"]),
@@ -193,7 +191,9 @@ parts.append(text(227, 604, 986, 139,
     "Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.",
     "font-family:Lato,sans-serif;font-weight:400;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-align:center;align-items:center;"))
 
-# nav
+# fixed top nav lives outside #page (see html shell below)
+nav_bits = ['<header id="topnav" aria-label="Основная навигация">']
+nav_bits.append('<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>')
 nav = [
     ("О нас", 379, 61, "#tasks"),
     ("Направления", 482, 142, "#directions"),
@@ -202,24 +202,26 @@ nav = [
     ("Connect", 992, 87, "#connect"),
 ]
 for label, left, w, href in nav:
-    parts.append(
+    nav_bits.append(
         f'<a href="{href}" style="position:absolute;left:{left}px;top:32px;width:{w}px;height:29px;display:flex;align-items:flex-end;'
         f'font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">{label}</a>'
     )
-parts.append(f'''<a href="#contacts" style="position:absolute;left:1171px;top:21px;width:188px;height:52px;text-decoration:none">
+nav_bits.append(f'''<a href="#contacts" style="position:absolute;left:1171px;top:21px;width:188px;height:52px;text-decoration:none">
   <span style="position:absolute;inset:0;background:#FCFBF4;border:0.955px solid #D40436;border-radius:22.915px;box-sizing:border-box"></span>
   <span style="position:absolute;left:29px;top:11px;width:105px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#D40436">Контакты</span>
   <img alt="" src="assets/{A["arrow"]}" style="position:absolute;left:149px;top:18px;width:17px;height:16.5px;transform:rotate(180deg)">
 </a>''')
-parts.append(f'''<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
+nav_bits.append(f'''<div style="position:absolute;left:119px;top:32px;width:166.64px;height:29px">
   <img alt="studline" src="assets/{A["logo"]}" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
 </div>''')
+nav_bits.append('</header>')
+nav_html = "\n".join(nav_bits)
 
 # BLOCK 2
 parts.append('<div id="tasks" style="position:absolute;left:0;top:857px;width:1px;height:1px"></div>')
 parts.append('<div style="position:absolute;left:-4px;top:857px;width:1444px;height:268px;background:#FCFBF4"></div>')
-parts.append(text(122, 888, 675, 156, "Чем мы занимаемся?",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;"))
+parts.append(text(102, 888, 980, 156, "Чем мы занимаемся?",
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:left;align-items:flex-start;white-space:nowrap;transform:scaleX(0.82);transform-origin:left center;"))
 parts.append(text(1096, 902, 240, 38, "СПЕКТР ЗАДАЧ",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;"))
 for top in (1087, 1300, 1515):
@@ -286,7 +288,7 @@ kickers = [
     (567, 2085, 188, "#D40436", "02 / СНИМАТЬ"),
     (973, 2085, 223, "#345856", "03 / СОЗДАВАТЬ"),
     (156, 2409, 203, "#D40436", "04 / ОЖИВЛЯТЬ"),
-    (567, 2409, 275, "#345856", "05 / РАССКАЗЫВАТЬ"),
+    (567, 2409, 320, "#345856", "05 / РАССКАЗЫВАТЬ"),
     (973, 2409, 198, "#D40436", "06 / ГОВОРИТЬ"),
 ]
 for x, y, w, color, label in kickers:
@@ -297,8 +299,8 @@ titles = [
     (567, 2259, 123, 77, "1.2", "center", "ВИДЕО"),
     (973, 2259, 147, 77, "1.2", "center", "ДИЗАЙН"),
     (156, 2581, 300, 77, "1.2", "center", "МОУШН-ДИЗАЙН"),
-    (567, 2547, 280, 96, "0.75", "left", "SMM И КОПИРАЙТИНГ"),
-    (973, 2546, 408, 96, "0.75", "left", "ПОДКАСТЫ И РЕПОРТЕРСТВО"),
+    (567, 2547, 250, 96, "0.85", "left", "SMM И КОПИРАЙТИНГ"),
+    (973, 2546, 200, 96, "0.85", "left", "ПОДКАСТЫ И РЕПОРТЁРСТВО"),
 ]
 for x, y, w, h, lh, align, label in titles:
     align_items = "center" if align == "center" else "flex-start"
@@ -335,20 +337,21 @@ parts.append(f'''<div style="position:absolute;left:906.34px;top:3619px;width:15
 </div>''')
 parts.append('<div style="position:absolute;left:0;top:3012px;width:1432px;height:818px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>')
 parts.append('<div style="position:absolute;left:306px;top:3347px;width:826px;height:609px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>')
-parts.append('<div style="position:absolute;left:288px;top:3419px;width:856px;height:192px;background:#FCFBF4;border-radius:35px;box-shadow:0 4px 8.1px rgba(0,0,0,0.25)"></div>')
+parts.append('<div style="position:absolute;left:220px;top:3140px;width:1000px;height:300px;background:radial-gradient(48% 58% at 50% 48%, rgba(47,45,36,0.97) 0%, rgba(47,45,36,0.88) 38%, rgba(47,45,36,0.35) 68%, rgba(47,45,36,0) 100%);pointer-events:none;z-index:1"></div>')
+parts.append('<div style="position:absolute;left:288px;top:3419px;width:856px;height:192px;background:#FCFBF4;border-radius:35px;box-shadow:0 4px 8.1px rgba(0,0,0,0.25);z-index:2"></div>')
 parts.append(text(310, 3435, 812, 58,
     "Мы поймали тебя! В нашей группе в вк ты можешь найти себя на фотографиях, видео и репортажках с прошедших мероприятий.",
-    "font-family:Actay,Inter,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#2F2D24;text-align:center;align-items:center;"))
+    "font-family:Actay,Inter,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#2F2D24;text-align:center;align-items:center;z-index:3;"))
 parts.append(text(369, 3524, 694, 58,
     "Мы освещаем не только Перловку, ДДН, Студвесну,<br>но и самые маленькие мероприятия.",
-    "font-family:Actay,Inter,sans-serif;font-style:italic;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FA4C41;text-align:center;align-items:center;"))
+    "font-family:Actay,Inter,sans-serif;font-style:italic;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FA4C41;text-align:center;align-items:center;z-index:3;"))
 parts.append(text(360, 3233, 712, 84, "МЫ ТАМ, ГДЕ ПРОИСХОДИТ",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.821);transform-origin:center center;"))
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.821);transform-origin:center center;z-index:3;"))
 parts.append(text(360, 3318, 712, 84, "ГЛАВНОЕ",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#FCFBF4;text-align:center;align-items:center;white-space:nowrap;"))
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#FCFBF4;text-align:center;align-items:center;white-space:nowrap;z-index:3;"))
 parts.append(text(1128, 2789, 210, 38, "репортажи",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;"))
-parts.append('''<button type="button" style="position:absolute;left:578px;top:3646px;width:275px;height:80px;background:#FA4C41;border:0;border-radius:23px;padding:0;cursor:default">
+parts.append('''<button type="button" style="position:absolute;left:578px;top:3646px;width:275px;height:80px;background:#FA4C41;border:0;border-radius:23px;padding:0;cursor:default;z-index:3">
   <span style="position:absolute;left:54px;top:21px;width:166px;height:38px;display:flex;align-items:flex-end;justify-content:center;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4">Найти нас</span>
 </button>''')
 
@@ -357,8 +360,8 @@ parts.append(text(1103, 4032, 237, 38, "достижения",
     "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;"))
 parts.append('<div style="position:absolute;left:102px;top:4115px;width:608px;height:238.959px;background:#FA4C41;border-radius:20px"></div>')
 parts.append('<div style="position:absolute;left:1095px;top:4115px;width:242px;height:238.959px;background:#C0EAE8;border-radius:20px"></div>')
-parts.append(text(122, 4156.13, 522, 176.28, "Studline<br>в цифрах",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:120px;line-height:0.75;letter-spacing:-2.4px;color:#FCFBF4;text-transform:uppercase;"))
+parts.append(text(132, 4168, 500, 160, "Studline<br>в цифрах",
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:96px;line-height:1.05;letter-spacing:-1.92px;color:#FCFBF4;text-transform:uppercase;justify-content:center;"))
 # subscriber glyphs
 for src, x, y, w, h in [
     (A["numD"], 1118.0, 4210.2, 41.1, 71.5),
@@ -404,8 +407,8 @@ for src, x, y, w, h in [
 # The number 249 is the vector artwork above. The text node sits on the same digits.
 parts.append(text(116, 4506.74, 271, 37.21, "фоторепортажей",
     "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;"))
-parts.append(text(608, 4475.4, 273, 74.43, "документальных фильмов",
-    "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;"))
+parts.append(text(605, 4498, 188, 62, "документальных<br>фильмов",
+    "font-family:Actay,Inter,sans-serif;font-size:16px;line-height:1.25;letter-spacing:-0.32px;color:#171717;box-sizing:border-box;padding:0 8px 20px 0;justify-content:flex-end;"))
 parts.append(text(861, 4402.74, 429, 26, "Гран-при — Учитель нашего времени",
     "font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#C0EAE8;"))
 parts.append(text(102, 4788.74, 466, 38, "Истории, которые заметили",
@@ -420,16 +423,16 @@ parts.append('<div style="position:absolute;left:0;top:5859.74px;width:1440px;he
 parts.append('<div id="team" style="position:absolute;left:0;top:4855px;width:1px;height:1px"></div>')
 parts.append(f'<img alt="" src="assets/{A["star6"]}" style="position:absolute;left:-86px;top:4855px;width:267.35px;height:228.69px">')
 parts.append(text(98, 4857, 160, 38, "команда",
-    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;"))
-parts.append(text(369, 4928, 701, 130, "НАШИ ЗВЕЗДОЧКИ",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;"))
+    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;z-index:2;"))
+parts.append(text(300, 4910, 840, 220, "НАШИ<br>ЗВЕЗДОЧКИ",
+    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:120px;line-height:0.92;letter-spacing:-2.4px;color:#D40436;text-align:center;align-items:center;justify-content:flex-start;"))
 parts.append(f'<img alt="" src="assets/{A["v1356"]}" style="position:absolute;left:16px;top:5051.5px;width:357.5px;height:585.5px">')
 parts.append(f'''<div style="position:absolute;left:663px;top:5131px;width:673.788px;height:658.271px;display:flex;align-items:center;justify-content:center">
   <img alt="" src="assets/{A["v1357"]}" style="width:357.5px;height:585.5px;transform:rotate(132.24deg)">
 </div>''')
-parts.append(text(367, 5071, 770, 114,
+parts.append(text(367, 5140, 770, 90,
     "Это ребята, которые делают Studline.<br>Наши руководители и кураторы, которые всегда помогут и ответят на любые вопросы.",
-    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;text-align:center;align-items:center;"))
+    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;text-align:center;align-items:center;justify-content:flex-start;"))
 for src, x in [(A["port1"], 66), (A["port2"], 332), (A["port3"], 598), (A["port4"], 864), (A["port5"], 1130)]:
     parts.append(frame(x, 5230, 242, 322, src))
 names = [
@@ -485,13 +488,13 @@ parts.append(text(1177, 5910, 156, 38, "connect",
 
 # footer
 parts.append('<div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>')
-parts.append(text(96, 6895, 362, 202, "НА СВЯЗИ",
-    "font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:134.457px;line-height:0.75;letter-spacing:-2.689px;color:#D40436;",
+parts.append(text(96, 6845, 356, 202, "НА<br>СВЯЗИ",
+    "font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;justify-content:flex-start;align-items:flex-start;z-index:5;width:max-content;height:auto;",
     tag="h2", attrs='id="contacts"'))
-parts.append(text(408, 7021, 780, 76,
+parts.append(text(560, 6971, 628, 76,
     "Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.",
-    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;"))
-parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7115px;width:267.35px;height:228.69px">')
+    "font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;z-index:5;"))
+parts.append(f'<img alt="" src="assets/{A["starF"]}" style="position:absolute;left:-31px;top:7167px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">')
 parts.append(f'<img alt="" src="assets/{A["starF2"]}" style="position:absolute;left:1221px;top:6729px;width:256.69px;height:265.4px">')
 
 html = f'''<!DOCTYPE html>
@@ -500,10 +503,25 @@ html = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STUDLINE</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500;700&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
 <style>
-  html {{ scroll-behavior: smooth; }}
-  body {{ margin: 0; background: #FCFBF4; }}
+  html {{
+    scroll-behavior: smooth;
+    scroll-padding-top: 94px;
+    background: #FCFBF4;
+  }}
+  body {{
+    margin: 0;
+    background: #FCFBF4;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }}
+  #stage {{
+    width: 100%;
+    overflow: hidden;
+    background: #FCFBF4;
+    min-height: 100%;
+  }}
   #page {{
     position: relative;
     width: 1440px;
@@ -511,7 +529,47 @@ html = f'''<!DOCTYPE html>
     margin: 0 auto;
     overflow: hidden;
     background: #FCFBF4;
+    transform-origin: top left;
   }}
+  #topnav {{
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1440px;
+    height: 94px;
+    z-index: 1000;
+    pointer-events: none;
+  }}
+  #topnav > * {{ pointer-events: auto; }}
+  #mnav {{
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1100;
+    background: #D40436;
+    color: #FCFBF4;
+    font-family: Lato, sans-serif;
+  }}
+  #mnav .mnav-bar {{
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; padding: 0 14px; gap: 12px;
+  }}
+  #mnav .mnav-logo {{ color: #FCFBF4; text-decoration: none; font-size: 20px; letter-spacing: 0.04em; font-weight: 700; }}
+  #mnav-toggle {{
+    border: 1px solid #FCFBF4; background: transparent; color: #FCFBF4;
+    border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer;
+  }}
+  #mnav-panel {{
+    display: none; flex-direction: column; padding: 8px 14px 16px;
+    background: #D40436; border-top: 1px solid rgba(252,251,244,0.25);
+  }}
+  #mnav-panel.open {{ display: flex; }}
+  #mnav-panel a {{
+    color: #FCFBF4; text-decoration: none; font-size: 18px; padding: 12px 0;
+    border-bottom: 1px solid rgba(252,251,244,0.15);
+  }}
+  #mnav-panel a:last-child {{ border-bottom: 0; }}
   .mark {{ position: absolute; }}
   .mark img {{ position: absolute; left: 18%; top: 16%; width: 64%; height: 68%; object-fit: contain; }}
   .mark .c {{ position: absolute; width: 22%; height: 26%; }}
@@ -523,12 +581,70 @@ html = f'''<!DOCTYPE html>
   .mark .bl {{ left: 0; bottom: 0; transform: scaleY(-1); }}
   .mark .br {{ right: 0; bottom: 0; transform: scale(-1); }}
   button, a {{ font: inherit; }}
+  @media (max-width: 900px) {{
+    html {{ scroll-padding-top: 56px; }}
+    #topnav {{ display: none; }}
+    #mnav {{ display: block; }}
+    #stage {{ margin-top: 56px; }}
+  }}
 </style>
 </head>
 <body>
+<header id="mnav" aria-label="Мобильная навигация">
+  <div class="mnav-bar">
+    <a class="mnav-logo" href="#">studline</a>
+    <button type="button" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel">Меню</button>
+  </div>
+  <nav id="mnav-panel">
+    <a href="#tasks">О нас</a>
+    <a href="#directions">Направления</a>
+    <a href="#reports">Репортажи</a>
+    <a href="#team">Команда</a>
+    <a href="#connect">Connect</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+{nav_html}
+<div id="stage">
 <main id="page">
 {chr(10).join(parts)}
 </main>
+</div>
+<script>
+(function () {{
+  var page = document.getElementById('page');
+  var stage = document.getElementById('stage');
+  var toggle = document.getElementById('mnav-toggle');
+  var panel = document.getElementById('mnav-panel');
+  function fit() {{
+    var cw = document.documentElement.clientWidth || window.innerWidth;
+    var s = Math.min(1, cw / 1440);
+    if (s < 1) {{
+      page.style.transform = 'scale(' + s + ')';
+      page.style.marginLeft = '0';
+      stage.style.height = Math.ceil(7229 * s) + 'px';
+    }} else {{
+      page.style.transform = '';
+      page.style.marginLeft = '';
+      stage.style.height = '7229px';
+    }}
+  }}
+  fit();
+  window.addEventListener('resize', fit);
+  if (toggle && panel) {{
+    toggle.addEventListener('click', function () {{
+      var open = panel.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }});
+    panel.querySelectorAll('a').forEach(function (a) {{
+      a.addEventListener('click', function () {{
+        panel.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }});
+    }});
+  }}
+}})();
+</script>
 </body>
 </html>
 '''
