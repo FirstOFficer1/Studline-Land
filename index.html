@@ -1,515 +1,424 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STUDLINE</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@500;700&amp;family=Lato:ital,wght@0,400;1,400&amp;display=swap">
-<style>
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 94px;
-    background: #FCFBF4;
-  }
-  body {
-    margin: 0;
-    background: #FCFBF4;
-    overflow-x: hidden;
-    min-height: 100vh;
-  }
-  #stage {
-    width: 100%;
-    overflow: clip;
-    background: #FCFBF4;
-    min-height: 100%;
-  }
-  #page {
-    position: relative;
-    width: 1440px;
-    height: 7229px;
-    margin: 0 auto;
-    /* clip (not hidden): overflow:hidden still allows hash-nav to scroll #page
-       when absolute children (footer doodle) extend past 7229 → cream underfold */
-    overflow: clip;
-    background: #FCFBF4;
-    transform-origin: top left;
-  }
-  #topnav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 1440px;
-    height: 94px;
-    z-index: 1000;
-    pointer-events: none;
-    transform-origin: top left;
-  }
-  #topnav > * { pointer-events: auto; }
-  #mnav {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1100;
-    background: #D40436;
-    color: #FCFBF4;
-    font-family: Lato, sans-serif;
-  }
-  #mnav .mnav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-    padding: 0 14px;
-    gap: 12px;
-  }
-  #mnav .mnav-logo {
-    color: #FCFBF4;
-    text-decoration: none;
-    font-size: 20px;
-    letter-spacing: 0.04em;
-    font-weight: 700;
-  }
-  #mnav-toggle {
-    border: 1px solid #FCFBF4;
-    background: transparent;
-    color: #FCFBF4;
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  #mnav-panel {
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 14px 16px;
-    background: #D40436;
-    border-top: 1px solid rgba(252,251,244,0.25);
-  }
-  #mnav-panel.open { display: flex; }
-  #mnav-panel a {
-    color: #FCFBF4;
-    text-decoration: none;
-    font-size: 18px;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(252,251,244,0.15);
-  }
-  #mnav-panel a:last-child { border-bottom: 0; }
-  .mark { position: absolute; }
-  .mark img { position: absolute; left: 18%; top: 16%; width: 64%; height: 68%; object-fit: contain; }
-  .mark .c { position: absolute; width: 22%; height: 26%; }
-  .mark .c::before, .mark .c::after { content: ""; position: absolute; background: var(--c); }
-  .mark .c::before { width: 3.4px; height: 100%; left: 0; top: 0; }
-  .mark .c::after { height: 3.6px; width: 100%; left: 0; top: 0; }
-  .mark .tl { left: 0; top: 0; }
-  .mark .tr { right: 0; top: 0; transform: scaleX(-1); }
-  .mark .bl { left: 0; bottom: 0; transform: scaleY(-1); }
-  .mark .br { right: 0; bottom: 0; transform: scale(-1); }
-  button, a { font: inherit; }
-  @media (max-width: 900px) {
-    html { scroll-padding-top: 56px; }
-    #topnav { display: none; }
-    #mnav { display: block; }
-    #stage { margin-top: 56px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STUDLINE — студенческий медиацентр</title>
+  <meta name="description" content="Мы студенческий медиацентр Studline: фото и видеорепортажи, SMM, дизайн, моушн, подкасты и медиашкола Connect.">
+  <meta property="og:title" content="STUDLINE — студенческий медиацентр">
+  <meta property="og:description" content="Освещаем мероприятия внутри университета, даём возможность студентам развиваться в медиа и помогаем отвлечься от серых будней.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/ach-grandprix.webp">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D40436'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='20' fill='%23FCFBF4'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Onest:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="main.js"></script>
 </head>
-<body>
-<header id="mnav" aria-label="Мобильная навигация">
-  <div class="mnav-bar">
-    <a class="mnav-logo nav-home" href="/" title="Наверх">studline</a>
-    <button type="button" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel">Меню</button>
-  </div>
-  <nav id="mnav-panel">
-    <a href="#tasks">О нас</a>
-    <a href="#directions">Направления</a>
-    <a href="#reports">Репортажи</a>
-    <a href="#team">Команда</a>
-    <a href="#connect">Connect</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
-</header>
-<header id="topnav" aria-label="Основная навигация">
-<div style="position:absolute;left:0;top:0;width:1440px;height:94px;background:#D40436"></div>
-<a href="#tasks" style="position:absolute;left:379px;top:32px;width:61px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">О нас</a>
-<a href="#directions" style="position:absolute;left:482px;top:32px;width:142px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Направления</a>
-<a href="#reports" style="position:absolute;left:680px;top:32px;width:120px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Репортажи</a>
-<a href="#team" style="position:absolute;left:850px;top:32px;width:96px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Команда</a>
-<a href="#connect" style="position:absolute;left:992px;top:32px;width:87px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FCFBF4;text-decoration:none;white-space:nowrap">Connect</a>
-<a href="#contacts" style="position:absolute;left:1171px;top:21px;width:188px;height:52px;text-decoration:none">
-  <span style="position:absolute;inset:0;background:#FCFBF4;border:0.955px solid #D40436;border-radius:22.915px;box-sizing:border-box"></span>
-  <span style="position:absolute;left:29px;top:11px;width:105px;height:29px;display:flex;align-items:flex-end;font-family:Lato,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#D40436">Контакты</span>
-  <img alt="" src="assets/5dc5cf2b-584d-49e3-947f-bf8a7513d23d.svg" style="position:absolute;left:149px;top:18px;width:17px;height:16.5px;transform:rotate(180deg)">
-</a>
-<a class="nav-home" href="/" title="Наверх" aria-label="studline — наверх" style="position:absolute;left:119px;top:32px;width:166.64px;height:29px;display:block">
-  <img alt="studline" src="assets/cb62c520-6a85-4169-95f7-3726bb218bb1.svg" style="position:absolute;left:-1.64%;top:0;width:103.28%;height:124.64%">
-</a>
-</header>
-<div id="stage">
-<main id="page">
-<div  style="position:absolute;left:-53.87px;top:90px;width:384.76px;height:256.56px;overflow:hidden;"><img alt="" src="assets/ce134d3c-b272-4ecb-8b13-2999199f0d29.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:331px;top:90px;width:389px;height:261px;overflow:hidden;"><img alt="" src="assets/d5935ae8-0650-46e1-a745-bab9bbb73cb4.jpg" style="position:absolute;left:-0.04%;top:0;width:100.09%;height:111.88%;max-width:none;"></div>
-<div  style="position:absolute;left:715.65px;top:90px;width:256.56px;height:384.76px;overflow:hidden;"><img alt="" src="assets/8ec44e07-14a4-40ef-b6b7-34fda8648911.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:915.38px;top:90px;width:577.01px;height:384.75px;overflow:hidden;"><img alt="" src="assets/e6ad1ec0-828a-4636-a077-e9f1057b31cd.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:-53.87px;top:351.22px;width:384.76px;height:288.57px;overflow:hidden;"><img alt="" src="assets/6a6d2518-c179-4baa-b192-e772509d0d89.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:330.89px;top:330.47px;width:384.76px;height:274.74px;overflow:hidden;"><img alt="" src="assets/f28d0ba3-f314-4208-a9aa-d5fc1ee57963.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:1148px;top:443px;width:381.58px;height:254.62px;overflow:hidden;"><img alt="" src="assets/599c9e7a-54a2-4f84-9c7c-52c68bbb8e21.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:612.25px;top:476.86px;width:278.99px;height:186.04px;overflow:hidden;"><img alt="" src="assets/3dfe125b-4f4a-479f-981b-19b07113087d.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:891.2px;top:476.86px;width:384.76px;height:256.56px;overflow:hidden;"><img alt="" src="assets/fcb41303-056a-49a2-9f32-d21b272e9b6e.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:227px;top:550px;width:384.76px;height:240.48px;overflow:hidden;"><img alt="" src="assets/36fd5a46-c98a-4ed6-8e97-2548b351ff83.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:855px;top:540px;width:293px;height:183px;overflow:hidden;"><img alt="" src="assets/0833aeb0-c38b-43a2-8a6b-2a4f469a9cf9.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:-53.87px;top:644.45px;width:384.76px;height:256.56px;overflow:hidden;"><img alt="" src="assets/4a396f0a-3d27-4dd6-95d4-e3b457f1bce9.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:612px;top:648px;width:272px;height:417px;overflow:hidden;"><img alt="" src="assets/6328f70c-4f46-4f33-9483-49f44128c2ec.jpg" style="position:absolute;left:-11.46%;top:-9.11%;width:111.52%;height:109.11%;max-width:none;"></div>
-<div  style="position:absolute;left:888px;top:708px;width:602px;height:329px;overflow:hidden;"><img alt="" src="assets/3edf2d89-ae10-4929-9169-799274d6ed25.jpg" style="position:absolute;left:0;top:-21.91%;width:100.01%;height:122.07%;max-width:none;"></div>
-<div  style="position:absolute;left:258px;top:778px;width:364px;height:246px;overflow:hidden;"><img alt="" src="assets/a77a4e27-2382-43e0-9656-1fe66344b75a.jpg" style="position:absolute;left:-5.49%;top:-11.79%;width:113.32%;height:111.81%;max-width:none;"></div>
-<div  style="position:absolute;left:-54px;top:826px;width:361px;height:254px;overflow:hidden;border-radius:20px;"><img alt="" src="assets/8025aab5-e7c1-4bcd-bf3e-529c73157d90.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px;border-radius:20px;"></div>
-<div style="position:absolute;left:0;top:282px;width:1440px;height:587px;background:linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 100%)"></div>
-<div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:rgba(47,45,36,0.4);filter:blur(2px)"></div>
-<div style="position:absolute;left:-41px;top:66px;width:1531px;height:967px;background:radial-gradient(61.22% 61.22% at 50% 50%, rgba(47,45,36,0) 48.56%, rgba(47,45,36,0.64) 100%);filter:blur(2px)"></div>
-<div class="mark" style="left:76px;top:645px;width:81px;height:72.03px;transform:rotate(-17.9deg);--c:#C0EAE8">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img alt="" src="assets/bb51ac68-d8d9-4f7a-be63-388ec9308753.svg">
+<body id="top">
+  <header class="site-header" aria-label="Основная навигация">
+    <div class="header-inner">
+      <a class="brand-logo nav-home" href="#top" title="Наверх" aria-label="studline — наверх">
+        <img src="assets/svg/logo.svg" alt="studline">
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#tasks">О нас</a>
+        <a href="#directions">Направления</a>
+        <a href="#reports">Репортажи</a>
+        <a href="#achievements">Достижения</a>
+        <a href="#team">Команда</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <a class="nav-cta" href="#contacts">
+        <span>Контакты</span>
+        <img src="assets/svg/arrow.svg" alt="">
+      </a>
+
+      <button type="button" class="mnav-toggle" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
     </div>
-<div class="mark" style="left:140.29px;top:146.19px;width:81px;height:72.03px;transform:rotate(-8.38deg);--c:#FA4C41">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img alt="" src="assets/73b4fb81-5ff9-43e1-b144-ff1f2c7c2e2a.svg">
+
+    <nav class="mnav-panel" id="mnav-panel" aria-label="Мобильная навигация">
+      <a href="#tasks">О нас</a>
+      <a href="#directions">Направления</a>
+      <a href="#reports">Репортажи</a>
+      <a href="#achievements">Достижения</a>
+      <a href="#team">Команда</a>
+      <a href="#connect">Connect</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Блок 1: Hero -->
+    <section id="hero" class="band band--hero" aria-labelledby="hero-title">
+      <div class="hero-mosaic" aria-hidden="true">
+        <img src="assets/img/hero-01.webp" alt="" decoding="async">
+        <img src="assets/img/hero-02.webp" alt="" decoding="async">
+        <img src="assets/img/hero-03.webp" alt="" decoding="async">
+        <img src="assets/img/hero-04.webp" alt="" decoding="async">
+        <img src="assets/img/hero-05.webp" alt="" decoding="async">
+        <img src="assets/img/hero-06.webp" alt="" decoding="async">
+        <img src="assets/img/hero-07.webp" alt="" decoding="async">
+        <img src="assets/img/hero-08.webp" alt="" decoding="async">
+        <img src="assets/img/hero-09.webp" alt="" decoding="async">
+        <img src="assets/img/hero-10.webp" alt="" decoding="async">
+        <img src="assets/img/hero-11.webp" alt="" decoding="async">
+        <img src="assets/img/hero-12.webp" alt="" decoding="async">
+        <img src="assets/img/hero-13.webp" alt="" decoding="async">
+        <img src="assets/img/hero-14.webp" alt="" decoding="async">
+        <img src="assets/img/hero-15.webp" alt="" decoding="async">
+        <img src="assets/img/hero-16.webp" alt="" decoding="async">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-marks" aria-hidden="true">
+        <div class="mark mark--1"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><img src="assets/svg/mark-s-1.svg" alt=""></div>
+        <div class="mark mark--2"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><img src="assets/svg/mark-s-2.svg" alt=""></div>
+        <div class="mark mark--3"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><img src="assets/svg/mark-s-3.svg" alt=""></div>
+        <div class="mark mark--4"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><img src="assets/svg/mark-s-4.svg" alt=""></div>
+        <div class="mark mark--5"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><img src="assets/svg/mark-s-5.svg" alt=""></div>
+        <div class="mark mark--6"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><img src="assets/svg/mark-s-6.svg" alt=""></div>
+        <div class="mark mark--7"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><img src="assets/svg/mark-s-7.svg" alt=""></div>
+      </div>
+
+      <div class="container hero-content">
+        <h1 id="hero-title" class="hero-title">STUDLINE</h1>
+        <p class="hero-sub">медиацентр</p>
+        <p class="hero-lead">Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.</p>
+        <a class="hero-scroll" href="#tasks" aria-label="Перейти к разделу О нас">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Блок 2: Спектр задач -->
+    <section id="tasks" class="band band--cream band--tasks" aria-labelledby="tasks-title">
+      <img class="burst-decor burst-decor--left" src="assets/svg/burst-pink.svg" alt="" loading="lazy" decoding="async">
+      <img class="burst-decor burst-decor--right" src="assets/svg/burst-mint.svg" alt="" loading="lazy" decoding="async">
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="tasks-title" class="section-title">Чем мы занимаемся?</h2>
+          <p class="eyebrow">Спектр задач</p>
+        </div>
+
+        <div class="tasks-grid reveal">
+          <article class="task-cell">
+            <span class="task-num">01 / съёмка</span>
+            <p class="task-text">Фото и видеорепортажи</p>
+          </article>
+          <article class="task-cell">
+            <span class="task-num">02 / SMM</span>
+            <p class="task-text">SMM-сопровождение сообществ вуза</p>
+          </article>
+          <article class="task-cell">
+            <span class="task-num">03 / события</span>
+            <p class="task-text">Дизайн и видеопродакшн мероприятий</p>
+          </article>
+          <article class="task-cell">
+            <span class="task-num">04 / продакшн</span>
+            <p class="task-text">Творческие и промо видео-проекты</p>
+          </article>
+          <article class="task-cell">
+            <span class="task-num">05 / истории</span>
+            <p class="task-text">Проведение и запись интервью</p>
+          </article>
+          <article class="task-cell">
+            <span class="task-num">06 / поддержка</span>
+            <p class="task-text">Помощь факультетам в контенте</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3: Направления -->
+    <section id="directions" class="band band--dark band--directions" aria-labelledby="directions-title">
+      <img class="dir-decor-star dir-decor-star--left" src="assets/svg/star-coral-sharp.svg" alt="" loading="lazy" decoding="async">
+      <img class="dir-decor-star dir-decor-star--right" src="assets/svg/star-coral-sharp.svg" alt="" loading="lazy" decoding="async">
+
+      <div class="container">
+        <div class="directions-header reveal">
+          <h2 id="directions-title" class="directions-title">Найти своё направление</h2>
+          <p class="eyebrow">Направления</p>
+          <p class="directions-lead">Шесть способов рассказать историю. Выбирай тот, который ближе тебе</p>
+        </div>
+
+        <div class="directions-grid reveal">
+          <article class="dir-card dir-card--mint">
+            <div class="dir-card-top">
+              <span class="dir-kicker">01 / ВИДЕТЬ</span>
+              <img class="dir-icon" src="assets/svg/dir-photo.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <h3 class="dir-name">фото</h3>
+          </article>
+
+          <article class="dir-card dir-card--pink">
+            <div class="dir-card-top">
+              <span class="dir-kicker">02 / СНИМАТЬ</span>
+              <img class="dir-icon" src="assets/svg/dir-video.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <h3 class="dir-name">видео</h3>
+          </article>
+
+          <article class="dir-card dir-card--mint">
+            <div class="dir-card-top">
+              <span class="dir-kicker">03 / СОЗДАВАТЬ</span>
+              <img class="dir-icon" src="assets/svg/dir-design.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <h3 class="dir-name">дизайн</h3>
+          </article>
+
+          <article class="dir-card dir-card--pink">
+            <div class="dir-card-top">
+              <span class="dir-kicker">04 / ОЖИВЛЯТЬ</span>
+              <img class="dir-icon" src="assets/svg/dir-motion.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <h3 class="dir-name">моушн-дизайн</h3>
+          </article>
+
+          <article class="dir-card dir-card--mint">
+            <div class="dir-card-top">
+              <span class="dir-kicker">05 / РАССКАЗЫВАТЬ</span>
+              <img class="dir-icon" src="assets/svg/dir-smm.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <h3 class="dir-name">smm и копирайтинг</h3>
+          </article>
+
+          <article class="dir-card dir-card--pink">
+            <div class="dir-card-top">
+              <span class="dir-kicker">06 / ГОВОРИТЬ</span>
+              <img class="dir-icon" src="assets/svg/dir-podcasts.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <h3 class="dir-name">подкасты и репортёрство</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 4: Репортажи -->
+    <section id="reports" class="band band--dark band--reports" aria-labelledby="reports-title">
+      <div class="reports-collage" aria-hidden="true">
+        <div class="rep-photo rep-photo--coral rp-1"><img src="assets/img/report-02.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--coral rp-2"><img src="assets/img/report-11.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--coral rp-3"><img src="assets/img/report-12.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--coral rp-4"><img src="assets/img/report-01.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-5"><img src="assets/img/report-13.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--coral rp-6"><img src="assets/img/report-03.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-7"><img src="assets/img/report-07.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-8"><img src="assets/img/report-09.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-9"><img src="assets/img/report-04.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-10"><img src="assets/img/report-05.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-11"><img src="assets/img/report-06.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-12"><img src="assets/img/report-08.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="rep-photo rep-photo--mint rp-13"><img src="assets/img/report-10.webp" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="reports-scrim" aria-hidden="true"></div>
+      <div class="reports-doodles" aria-hidden="true">
+        <img class="rep-doodle rep-doodle--mic" src="assets/svg/doodle-mic.svg" alt="" loading="lazy" decoding="async">
+        <img class="rep-doodle rep-doodle--cam" src="assets/svg/doodle-camera.svg" alt="" loading="lazy" decoding="async">
+        <img class="rep-doodle rep-doodle--clap" src="assets/svg/doodle-clapper.svg" alt="" loading="lazy" decoding="async">
+        <img class="rep-doodle rep-doodle--scrib" src="assets/svg/doodle-scribble.svg" alt="" loading="lazy" decoding="async">
+      </div>
+
+      <div class="container reports-foreground reveal">
+        <p class="eyebrow reports-eyebrow">Репортажи</p>
+        <h2 id="reports-title" class="reports-title">Мы там, где происходит<span>главное</span></h2>
+        <div class="reports-card">
+          <p class="reports-card-main">Мы поймали тебя! В нашей группе в вк ты можешь найти себя на фотографиях, видео и репортажках с прошедших мероприятий.</p>
+          <p class="reports-card-sub">Мы освещаем не только Перловку, ДДН, Студвесну, но и самые маленькие мероприятия.</p>
+        </div>
+        <a class="btn-cta" href="#contacts">Найти нас</a>
+      </div>
+    </section>
+
+    <!-- Блок 5: Достижения -->
+    <section id="achievements" class="band band--cream band--achievements" aria-labelledby="achievements-title">
+      <img class="ach-star-decor" src="assets/svg/star-mint.svg" alt="" loading="lazy" decoding="async">
+
+      <div class="container">
+        <div class="ach-header reveal">
+          <p class="ach-subtitle">Истории, которые заметили</p>
+          <p class="eyebrow">Достижения</p>
+        </div>
+
+        <div class="bento-grid reveal">
+          <div class="bento-title-card">
+            <h2 id="achievements-title">Studline<br>в цифрах</h2>
+          </div>
+
+          <div class="bento-top-photo">
+            <img src="assets/img/hero-16.webp" alt="Команда медиацентра Studline на мероприятии" loading="lazy" decoding="async">
+          </div>
+
+          <div class="bento-stat bento-stat--subs">
+            <span class="sr-only">5000 подписчиков</span>
+            <div class="stat-digits" aria-hidden="true">
+              <img src="assets/svg/digit-5000-5.svg" alt="" loading="lazy" decoding="async">
+              <img src="assets/svg/digit-5000-0a.svg" alt="" loading="lazy" decoding="async">
+              <img src="assets/svg/digit-5000-0b.svg" alt="" loading="lazy" decoding="async">
+              <img src="assets/svg/digit-5000-0c.svg" alt="" loading="lazy" decoding="async">
+            </div>
+            <p class="stat-label">подписчиков</p>
+          </div>
+
+          <div class="bento-subgrid">
+            <div class="bento-stat">
+              <span class="sr-only">445 фоторепортажей</span>
+              <div class="stat-digits" aria-hidden="true">
+                <img src="assets/svg/digit-445-4a.svg" alt="" loading="lazy" decoding="async">
+                <img src="assets/svg/digit-445-4b.svg" alt="" loading="lazy" decoding="async">
+                <img src="assets/svg/digit-445-5.svg" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="stat-label">фоторепортажей</p>
+            </div>
+
+            <div class="bento-photo-tile">
+              <img src="assets/img/ach-02.webp" alt="Съёмка студенческого события" loading="lazy" decoding="async">
+            </div>
+
+            <div class="bento-stat">
+              <span class="sr-only">10 документальных фильмов</span>
+              <div class="stat-digits" aria-hidden="true">
+                <img src="assets/svg/digit-10-1.svg" alt="" loading="lazy" decoding="async">
+                <img src="assets/svg/digit-10-0.svg" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="stat-label">документальных фильмов</p>
+            </div>
+
+            <div class="bento-photo-tile">
+              <img src="assets/img/ach-03.webp" alt="Работа фотографа Studline" loading="lazy" decoding="async">
+            </div>
+
+            <div class="bento-stat">
+              <span class="sr-only">249 видеоработ</span>
+              <div class="stat-digits" aria-hidden="true">
+                <img src="assets/svg/digit-249-2.svg" alt="" loading="lazy" decoding="async">
+                <img src="assets/svg/digit-249-4.svg" alt="" loading="lazy" decoding="async">
+                <img src="assets/svg/digit-249-9.svg" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="stat-label">видеоработ</p>
+            </div>
+
+            <div class="bento-photo-tile">
+              <img src="assets/img/ach-04.webp" alt="Закулисье видеопроизводства" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <div class="bento-grandprix">
+            <img src="assets/img/ach-grandprix.webp" alt="Награда Гран-при — Учитель нашего времени" loading="lazy" decoding="async">
+            <p class="bento-grandprix-caption">Гран-при — Учитель нашего времени</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 6: Команда -->
+    <section id="team" class="band band--cream band--team" aria-labelledby="team-title">
+      <img class="team-decor team-decor--star" src="assets/svg/star-pink.svg" alt="" loading="lazy" decoding="async">
+      <img class="team-decor team-decor--swirl-l" src="assets/svg/swirl-mint.svg" alt="" loading="lazy" decoding="async">
+      <img class="team-decor team-decor--swirl-r" src="assets/svg/swirl-pink.svg" alt="" loading="lazy" decoding="async">
+
+      <div class="container">
+        <div class="team-header reveal">
+          <p class="eyebrow team-eyebrow">Команда</p>
+          <h2 id="team-title" class="team-title">Наши<br>звездочки</h2>
+          <p class="team-lead">Это ребята, которые делают Studline. Наши руководители и кураторы, которые всегда помогут и ответят на любые вопросы.</p>
+        </div>
+
+        <div class="team-grid reveal">
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img src="assets/img/team-inga.webp" alt="Инга Егорова — Основатель медиацентра Studline" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-name">Инга Егорова</h3>
+            <p class="team-role">Основатель медиацентра Studline</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img src="assets/img/team-aisylu.webp" alt="Айсылу Ильясова — Руководитель медиацентра и куратор направления «Видео»" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-name">Айсылу Ильясова</h3>
+            <p class="team-role">Руководитель медиацентра и куратор направления «Видео»</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img src="assets/img/team-kristina.webp" alt="Кристина Михайловна — Куратор направления «SMM»" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-name">Кристина Михайловна</h3>
+            <p class="team-role">Куратор направления «SMM»</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img src="assets/img/team-daria.webp" alt="Дарья Емельянова — Куратор направления «Фото»" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-name">Дарья Емельянова</h3>
+            <p class="team-role">Куратор направления «Фото»</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img src="assets/img/team-ksenia.webp" alt="Ксения Рижак — Куратор направления «Дизайн»" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-name">Ксения Рижак</h3>
+            <p class="team-role">Куратор направления «Дизайн»</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 7: Медиашкола Connect -->
+    <section id="connect" class="band band--dark band--connect" aria-labelledby="connect-title">
+      <div class="connect-collage" aria-hidden="true">
+        <img src="assets/img/connect-01.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/connect-02.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/connect-03.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/connect-04.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/connect-05.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/connect-06.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/connect-07.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/connect-08.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="connect-scrim" aria-hidden="true"></div>
+      <img class="connect-star connect-star--tl" src="assets/svg/star-mint.svg" alt="" loading="lazy" decoding="async">
+      <img class="connect-star connect-star--bl" src="assets/svg/star-mint.svg" alt="" loading="lazy" decoding="async">
+      <img class="connect-star connect-star--br" src="assets/svg/star-mint.svg" alt="" loading="lazy" decoding="async">
+
+      <div class="container connect-inner reveal">
+        <p class="eyebrow eyebrow--light connect-eyebrow">connect</p>
+        <h2 id="connect-title" class="connect-title">
+          Твой
+          <span class="accent">CONNECT</span>
+          начинается здесь
+        </h2>
+        <p class="connect-lead">Мечтал попробовать себя в репортерстве или просто хорошо пишешь тексты? Стань частичкой нашей тёплой команды медийщиков)</p>
+        <a class="btn-cta" href="#contacts">узнать о наборе</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Блок 8: Контакты / Футер -->
+  <footer id="contacts" class="site-footer" aria-labelledby="contacts-title">
+    <img class="footer-star footer-star--tr" src="assets/svg/star-coral-alt.svg" alt="" loading="lazy" decoding="async">
+    <img class="footer-star footer-star--bl" src="assets/svg/star-coral.svg" alt="" loading="lazy" decoding="async">
+
+    <div class="container footer-inner">
+      <h2 id="contacts-title" class="footer-title">НА<br>СВЯЗИ</h2>
+      <div class="footer-copy">
+        <p class="footer-lead">Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.</p>
+        <p class="footer-meta">© Studline — студенческий медиацентр</p>
+      </div>
     </div>
-<div class="mark" style="left:266.54px;top:461.85px;width:65.66px;height:58.38px;transform:rotate(-0.71deg);--c:#D40436">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img alt="" src="assets/b758696d-4d29-4821-9646-f1f6bdc49ab0.svg">
-    </div>
-<div class="mark" style="left:930.51px;top:223.82px;width:65.66px;height:58.38px;transform:rotate(10.69deg);--c:#FCFBF4">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img alt="" src="assets/9b7ed2cd-40c4-49c6-8a8c-2042ecd5521f.svg">
-    </div>
-<div class="mark" style="left:1067.44px;top:568.75px;width:65.66px;height:58.38px;transform:rotate(-31.44deg);--c:#FA4C41">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img alt="" src="assets/752569e5-05ba-451e-8e69-438a0b2891a1.svg">
-    </div>
-<div class="mark" style="left:1252.66px;top:178.43px;width:97.59px;height:86.78px;transform:rotate(8.01deg);--c:#C0EAE8">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img alt="" src="assets/2b986813-4fc3-4161-804b-998372cdcb3e.svg">
-    </div>
-<div class="mark" style="left:1280.32px;top:729.84px;width:97.59px;height:86.78px;transform:rotate(20.86deg);--c:#D40436">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img alt="" src="assets/94ab1579-01ac-4a9c-8a31-099fbba8b82d.svg">
-    </div>
-<p  style="position:absolute;left:435px;top:350px;width:546px;height:240px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-weight:400;font-size:200px;line-height:1.2;letter-spacing:-4px;color:#FCFBF4;text-align:center;align-items:center;">STUDLINE</p>
-<p  style="position:absolute;left:455px;top:492px;width:505px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-weight:400;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#FA4C41;text-align:center;align-items:center;transform:scaleX(0.844);transform-origin:center center;">медиацентр</p>
-<p  style="position:absolute;left:227px;top:604px;width:986px;height:139px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Lato,sans-serif;font-weight:400;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-align:center;align-items:center;">Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.</p>
-<div id="tasks" style="position:absolute;left:0;top:857px;width:1px;height:1px"></div>
-<div style="position:absolute;left:-4px;top:857px;width:1444px;height:268px;background:#FCFBF4"></div>
-<p  style="position:absolute;left:102px;top:888px;width:980px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:left;align-items:flex-start;white-space:nowrap;transform:scaleX(0.82);transform-origin:left center;">Чем мы занимаемся?</p>
-<p  style="position:absolute;left:1096px;top:902px;width:240px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;">СПЕКТР ЗАДАЧ</p>
-<div style="position:absolute;left:102px;top:1087px;width:1236px;height:3px;background:#D40436"></div>
-<div style="position:absolute;left:102px;top:1300px;width:1236px;height:3px;background:#D40436"></div>
-<div style="position:absolute;left:102px;top:1515px;width:1236px;height:3px;background:#D40436"></div>
-<div style="position:absolute;left:493px;top:1087px;width:3px;height:429px;background:#D40436"></div>
-<div style="position:absolute;left:923px;top:1087px;width:3px;height:429px;background:#D40436"></div>
-<p style="position:absolute;left:122px;top:1092px;width:376px;height:203.33px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24">Фото<br>и видеорепортажи</p>
-<p style="position:absolute;left:532px;top:1092px;width:376px;height:203.33px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24">SMM-сопровождение сообществ вуза</p>
-<p style="position:absolute;left:942px;top:1092px;width:376px;height:203.33px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24">Дизайн<br>и видеопродакшн мероприятий</p>
-<p style="position:absolute;left:122px;top:1405.33px;width:376px;height:101.67px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24">Творческие и промо видео-проекты</p>
-<p style="position:absolute;left:532px;top:1405.33px;width:376px;height:101.67px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24">Проведение и запись интервью</p>
-<p style="position:absolute;left:942px;top:1405.33px;width:376px;height:101.67px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24">Помощь факультетам&nbsp;&nbsp;в контенте</p>
-<p  style="position:absolute;left:122px;top:1099px;width:134px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;white-space:nowrap;">01 / съёмка</p>
-<p  style="position:absolute;left:523px;top:1099px;width:126px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;white-space:nowrap;">02 / SMM</p>
-<p  style="position:absolute;left:961px;top:1099px;width:165px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;white-space:nowrap;">03 / события</p>
-<p  style="position:absolute;left:122px;top:1317px;width:180px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;white-space:nowrap;">04 / продакшн</p>
-<p  style="position:absolute;left:523px;top:1317px;width:154px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;white-space:nowrap;">05 /истории</p>
-<p  style="position:absolute;left:961px;top:1317px;width:194px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;white-space:nowrap;">06 / поддержка</p>
-<img alt="" src="assets/4eee274a-a953-4125-bd28-a84375eac654.svg" style="position:absolute;left:-26px;top:1481px;width:226px;height:183px">
-<img alt="" src="assets/17f34d7c-9659-4b23-98b6-330a8af606a3.svg" style="position:absolute;left:1239px;top:1481px;width:226px;height:183px;transform:scaleX(-1)">
-<div id="directions" style="position:absolute;left:0;top:1650px;width:1440px;height:1169px;background:#2F2D24"></div>
-<p  style="position:absolute;left:1101px;top:1690px;width:242px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;">НАПРАВЛЕНИЯ</p>
-<div style="position:absolute;left:-154px;top:1939px;width:495.156px;height:521.17px;display:flex;align-items:center;justify-content:center">
-  <img alt="" src="assets/bb867969-4a01-4b42-845e-17ec5e93bc16.svg" style="width:408.702px;height:330.94px;transform:rotate(58.68deg)">
-</div>
-<div style="position:absolute;left:1096px;top:2272px;width:495.156px;height:521.17px;display:flex;align-items:center;justify-content:center">
-  <img alt="" src="assets/5ead9679-6329-402b-9784-3239c3918c68.svg" style="width:408.702px;height:330.94px;transform:scaleY(-1) rotate(121.32deg)">
-</div>
-<p  style="position:absolute;left:116px;top:1747px;width:1043px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
-<p  style="position:absolute;left:116px;top:1747px;width:1043px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#FA4C41;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
-<p  style="position:absolute;left:156px;top:1903px;width:693px;height:100px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;">Шесть способов рассказать историю. Выбирай тот, который ближе тебе</p>
-<div style="position:absolute;left:122px;top:2050px;width:383px;height:312px;background:#C0EAE8;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:527px;top:2050px;width:385px;height:312px;background:#FFE4E9;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:935px;top:2050px;width:383px;height:312px;background:#C0EAE8;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:122px;top:2381px;width:383px;height:312px;background:#FFE4E9;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:527px;top:2381px;width:385px;height:312px;background:#C0EAE8;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:935px;top:2381px;width:383px;height:312px;background:#FFE4E9;border-radius:20px;overflow:hidden"></div>
-<p  style="position:absolute;left:156px;top:2085px;width:163px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#345856;white-space:nowrap;">01 / ВИДЕТЬ</p>
-<p  style="position:absolute;left:567px;top:2085px;width:188px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#D40436;white-space:nowrap;">02 / СНИМАТЬ</p>
-<p  style="position:absolute;left:973px;top:2085px;width:223px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#345856;white-space:nowrap;">03 / СОЗДАВАТЬ</p>
-<p  style="position:absolute;left:156px;top:2409px;width:203px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#D40436;white-space:nowrap;">04 / ОЖИВЛЯТЬ</p>
-<p  style="position:absolute;left:567px;top:2409px;width:300px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#345856;white-space:nowrap;transform:scaleX(0.92);transform-origin:left center;">05 / РАССКАЗЫВАТЬ</p>
-<p  style="position:absolute;left:973px;top:2409px;width:198px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#D40436;white-space:nowrap;">06 / ГОВОРИТЬ</p>
-<p  style="position:absolute;left:156px;top:2259px;width:100px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">ФОТО</p>
-<p  style="position:absolute;left:567px;top:2259px;width:123px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">ВИДЕО</p>
-<p  style="position:absolute;left:973px;top:2259px;width:147px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">ДИЗАЙН</p>
-<p  style="position:absolute;left:156px;top:2581px;width:300px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">МОУШН-ДИЗАЙН</p>
-<p  style="position:absolute;left:567px;top:2547px;width:250px;height:96px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:52px;line-height:0.9;letter-spacing:-1.04px;color:#2F2D24;text-align:left;align-items:flex-start;text-transform:lowercase;transform:scaleX(0.9);transform-origin:left bottom;z-index:2;">SMM И<br>КОПИРАЙТИНГ</p>
-<img alt="" src="assets/0daa7a96-8476-4c59-8342-3dbcbe474107.svg" style="position:absolute;left:359px;top:2119px;width:957.85px;height:456.6px;z-index:1">
-<p  style="position:absolute;left:955px;top:2525px;width:210px;height:140px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:44px;line-height:1;letter-spacing:-0.88px;color:#2F2D24;text-align:left;align-items:flex-start;text-transform:lowercase;transform:scaleX(0.75);transform-origin:left bottom;z-index:2;">ПОДКАСТЫ И<br>РЕПОРТЁРСТВО</p>
-<div id="reports" style="position:absolute;left:0;top:2819px;width:1440px;height:1153px;background:#2F2D24"></div>
-<div style="position:absolute;left:1115.57px;top:2872.51px;width:271.464px;height:355.265px;display:flex;align-items:center;justify-content:center">
-  <div style="position:relative;flex:none;width:236.732px;height:331.425px;transform:rotate(6.26deg);box-sizing:border-box;border:6.041px solid #FA4C41">
-    <img alt="" src="assets/d8f72083-a750-42d3-ad95-51b3c4a0ebe8.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  </div>
-</div>
-<div style="position:absolute;left:15px;top:2912px;width:281.67px;height:393.446px;display:flex;align-items:center;justify-content:center">
-  <div style="position:relative;flex:none;width:247.689px;height:371.727px;transform:rotate(-5.42deg);box-sizing:border-box;border:5.909px solid #FA4C41">
-    <img alt="" src="assets/914fc9b6-92b2-433b-b258-ca3046bfb35e.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  </div>
-</div>
-<div style="position:absolute;left:58px;top:3255px;width:311.623px;height:242.49px;display:flex;align-items:center;justify-content:center">
-  <div style="position:relative;flex:none;width:297.098px;height:222.708px;transform:rotate(3.92deg);box-sizing:border-box;border:6.966px solid #FA4C41">
-    <img alt="" src="assets/f46fc17d-5670-48ab-aaba-5c8cd104d007.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  </div>
-</div>
-<div style="position:absolute;left:53.63px;top:3501.55px;width:236.883px;height:329.26px;display:flex;align-items:center;justify-content:center">
-  <div style="position:relative;flex:none;width:206.534px;height:309.922px;transform:rotate(-5.82deg);box-sizing:border-box;border:11px solid #C0EAE8">
-    <img alt="" src="assets/199b9288-05aa-4c12-8dcd-d497125f51d8.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  </div>
-</div>
-<div style="position:absolute;left:239.84px;top:3549.66px;width:366.985px;height:244.705px;box-sizing:border-box;border:11px solid #C0EAE8">
-  <img alt="" src="assets/9902f028-8f19-404c-96b8-854493449c9f.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<div style="position:absolute;left:555px;top:3666px;width:347.683px;height:231.834px;box-sizing:border-box;border:11px solid #C0EAE8">
-  <img alt="" src="assets/6304ecf9-f68f-4abb-92a9-86d78a89fc73.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<div style="position:absolute;left:1061px;top:3066px;width:334px;height:251px;box-sizing:border-box;border:11px solid #C0EAE8">
-  <img alt="" src="assets/5d48e9d3-7a94-43ee-b043-eae1f250420d.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<div style="position:absolute;left:870.14px;top:3443.56px;width:223.577px;height:312.934px;box-sizing:border-box;border:11px solid #C0EAE8">
-  <img alt="" src="assets/da18bb29-c4f5-4a50-ad4c-7f33cac854cb.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<div style="position:absolute;left:1233.07px;top:3254.57px;width:206.929px;height:310.333px;box-sizing:border-box;border:11px solid #C0EAE8">
-  <img alt="" src="assets/192ceda0-c57c-49a2-91d0-36d803513e8b.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<div style="position:absolute;left:1115.52px;top:3537.56px;width:235.53px;height:314.04px;box-sizing:border-box;border:11px solid #C0EAE8">
-  <img alt="" src="assets/ea68d810-8fae-48e6-9109-957354872b1f.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<div style="position:absolute;left:297px;top:2839px;width:380.6px;height:281.967px;display:flex;align-items:center;justify-content:center">
-  <div style="position:relative;flex:none;width:366.514px;height:261.857px;transform:rotate(-3.21deg);box-sizing:border-box;border:6.238px solid #FA4C41">
-    <img alt="" src="assets/f36d5db3-b43a-4206-a07a-9c3dc0678bc0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  </div>
-</div>
-<div style="position:absolute;left:682.76px;top:2926.17px;width:378.548px;height:272.641px;display:flex;align-items:center;justify-content:center">
-  <div style="position:relative;flex:none;width:361.835px;height:247.489px;transform:rotate(4.09deg);box-sizing:border-box;border:6.966px solid #FA4C41">
-    <img alt="" src="assets/c5969349-c670-4cf4-8c59-d27d144ca0d0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  </div>
-</div>
-<div style="position:absolute;left:222px;top:2991px;width:168.417px;height:235.728px;box-sizing:border-box;border:11px solid #C0EAE8">
-  <img alt="" src="assets/dd80d74e-a464-4976-8360-6c62288f9650.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<img alt="" src="assets/d6686e5c-68c0-4728-b1e8-77476843d2e9.svg" style="position:absolute;left:729px;top:2827px;width:51.21px;height:75.85px">
-<img alt="" src="assets/51b3a0da-c4e6-4d71-a774-5fbecd1ce887.svg" style="position:absolute;left:282px;top:3830px;width:86.99px;height:82.18px">
-<img alt="" src="assets/a4139fdd-2af9-402d-80fc-d57ceb659826.svg" style="position:absolute;left:1059px;top:3356px;width:121.87px;height:107.21px">
-<div style="position:absolute;left:54.27px;top:2764.54px;width:68.47px;height:98.89px;display:flex;align-items:center;justify-content:center">
-  <img alt="" src="assets/08948fcb-2014-4e34-9a99-48320ee1087a.svg" style="width:27px;height:97.3px;transform:rotate(-27.18deg)">
-</div>
-<div style="position:absolute;left:1101.65px;top:2852px;width:64.3px;height:99.86px;display:flex;align-items:center;justify-content:center">
-  <img alt="" src="assets/e52d725f-8d47-4fc2-87f0-b5f7e08668f6.svg" style="width:27px;height:97.3px;transform:rotate(24.05deg)">
-</div>
-<div style="position:absolute;left:906.34px;top:3619px;width:152.37px;height:129.94px;display:flex;align-items:center;justify-content:center">
-  <img alt="" src="assets/a595cf42-a3c4-49cf-b591-5794afd902dc.svg" style="width:131.92px;height:76.38px;transform:rotate(28.41deg)">
-</div>
-<div style="position:absolute;left:0;top:3012px;width:1432px;height:818px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>
-<div style="position:absolute;left:306px;top:3347px;width:826px;height:609px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>
-<div style="position:absolute;left:220px;top:3140px;width:1000px;height:300px;background:radial-gradient(48% 58% at 50% 48%, rgba(47,45,36,0.97) 0%, rgba(47,45,36,0.88) 38%, rgba(47,45,36,0.35) 68%, rgba(47,45,36,0) 100%);pointer-events:none;z-index:1"></div>
-<div style="position:absolute;left:288px;top:3419px;width:856px;height:192px;background:#FCFBF4;border-radius:35px;box-shadow:0 4px 8.1px rgba(0,0,0,0.25);z-index:2"></div>
-<p  style="position:absolute;left:310px;top:3435px;width:812px;height:58px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#2F2D24;text-align:center;align-items:center;z-index:3;">Мы поймали тебя! В нашей группе в вк ты можешь найти себя на фотографиях, видео и репортажках с прошедших мероприятий.</p>
-<p  style="position:absolute;left:369px;top:3524px;width:694px;height:58px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-style:italic;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FA4C41;text-align:center;align-items:center;z-index:3;">Мы освещаем не только Перловку, ДДН, Студвесну,<br>но и самые маленькие мероприятия.</p>
-<p  style="position:absolute;left:360px;top:3233px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.821);transform-origin:center center;z-index:3;">МЫ ТАМ, ГДЕ ПРОИСХОДИТ</p>
-<p  style="position:absolute;left:360px;top:3318px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#FCFBF4;text-align:center;align-items:center;white-space:nowrap;z-index:3;">ГЛАВНОЕ</p>
-<p  style="position:absolute;left:1128px;top:2789px;width:210px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;">репортажи</p>
-<button type="button" style="position:absolute;left:578px;top:3646px;width:275px;height:80px;background:#FA4C41;border:0;border-radius:23px;padding:0;cursor:default;z-index:3">
-  <span style="position:absolute;left:54px;top:21px;width:166px;height:38px;display:flex;align-items:flex-end;justify-content:center;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4">Найти нас</span>
-</button>
-<p  style="position:absolute;left:1103px;top:4032px;width:237px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;">достижения</p>
-<div style="position:absolute;left:102px;top:4115px;width:608px;height:238.959px;background:#FA4C41;border-radius:20px"></div>
-<div style="position:absolute;left:1095px;top:4115px;width:242px;height:238.959px;background:#C0EAE8;border-radius:20px"></div>
-<p  style="position:absolute;left:128px;top:4140px;width:556px;height:190px;margin:0;display:flex;flex-direction:column;justify-content:center;gap:0;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:80px;line-height:1.2;letter-spacing:-1.6px;color:#FCFBF4;text-transform:uppercase;">Studline<br>в цифрах</p>
-<img alt="" src="assets/b6a407c6-a00c-4113-8aa0-32904b9b5c31.svg" style="position:absolute;left:1118.0px;top:4210.2px;width:41.1px;height:71.5px">
-<img alt="" src="assets/42b829a1-791d-4547-98c4-54455567d891.svg" style="position:absolute;left:1158.9px;top:4210.2px;width:43.5px;height:73.0px">
-<img alt="" src="assets/f6212661-e70f-4bba-880b-f5840bfeb477.svg" style="position:absolute;left:1199.7px;top:4210.2px;width:43.5px;height:73.0px">
-<img alt="" src="assets/a9427956-3cf9-415b-8a93-0b58d1b9a2c2.svg" style="position:absolute;left:1243.3px;top:4209.5px;width:43.5px;height:73.0px">
-<p  style="position:absolute;left:1114px;top:4298.74px;width:211px;height:26px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;">подписчиков</p>
-<div style="position:absolute;left:729px;top:4115px;width:346px;height:238.959px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/a8d16b83-0eaa-4f09-84e6-ba591a4189d2.jpg" style="position:absolute;left:-9px;top:-0.26px;width:364px;height:238px;object-fit:cover;border-radius:20px">
-</div>
-<div style="position:absolute;left:832px;top:4374.53px;width:506px;height:384.881px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/39871674-585f-49ae-ba1f-60e53301c1c1.jpg" style="position:absolute;left:-69px;top:-7.79px;width:625px;height:411px;object-fit:cover;border-radius:22px">
-</div>
-<div style="position:absolute;left:102px;top:4374.53px;width:224px;height:186.075px;background:#C0EAE8;border-radius:20px"></div>
-<div style="position:absolute;left:345px;top:4573.33px;width:223px;height:186.075px;background:#C0EAE8;border-radius:20px"></div>
-<div style="position:absolute;left:587px;top:4374.53px;width:224px;height:186.075px;background:#C0EAE8;border-radius:20px"></div>
-<div style="position:absolute;left:345px;top:4374.53px;width:223px;height:186.075px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/72fa1845-08e4-4b5d-b11c-a2b2a9c21f2a.jpg" style="position:absolute;left:-39px;top:0.21px;width:280px;height:186px;object-fit:cover">
-  <img alt="" src="assets/a34d8d40-9154-4c03-b754-33dde41aceed.jpg" style="position:absolute;left:-10px;top:-2.79px;width:259px;height:189px;object-fit:cover">
-</div>
-<div style="position:absolute;left:102px;top:4573.33px;width:224px;height:186.075px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/f82fb63e-2ee4-476e-b4d8-5e107298769f.jpg" style="position:absolute;left:-59px;top:-12.59px;width:326px;height:239px;object-fit:cover">
-  <img alt="" src="assets/7af01c96-f755-4f21-95bb-327f81c77fae.jpg" style="position:absolute;left:-37px;top:-74.59px;width:295px;height:328px;object-fit:cover">
-</div>
-<div style="position:absolute;left:587px;top:4573.33px;width:224px;height:186.075px;border-radius:20px;overflow:hidden;background:#FA4C41">
-  <img alt="" src="assets/413387b6-f040-4029-8d04-bfbe3ab2a80a.jpg" style="position:absolute;left:-33px;top:-6.59px;width:288px;height:193px;object-fit:cover">
-</div>
-<img alt="" src="assets/1b34a313-96d6-4229-9b96-e366e4d0a06b.svg" style="position:absolute;left:122.0px;top:4433.5px;width:34.3px;height:71.6px">
-<img alt="" src="assets/8afd1192-a480-4068-84fa-6476efb0f84b.svg" style="position:absolute;left:163.9px;top:4433.5px;width:34.1px;height:71.6px">
-<img alt="" src="assets/b0693932-d5de-46f2-8460-b62f5920983e.svg" style="position:absolute;left:211.5px;top:4432.8px;width:42.6px;height:74.5px">
-<img alt="" src="assets/409c6b0c-4cef-4344-9ceb-bd344fd436ad.svg" style="position:absolute;left:613.0px;top:4390px;width:40px;height:69px">
-<img alt="" src="assets/67e723b1-4412-4480-94cf-1846de3111be.svg" style="position:absolute;left:668.0px;top:4388px;width:45px;height:75px">
-<img alt="" src="assets/99ed6e2b-8c7a-46da-8c7d-6d9d072201c1.svg" style="position:absolute;left:368.9px;top:4631.6px;width:38.2px;height:58.6px">
-<img alt="" src="assets/7d242f2b-35d8-4460-b7ff-ee10a611d229.svg" style="position:absolute;left:414.6px;top:4631.6px;width:29.5px;height:62.2px">
-<img alt="" src="assets/1ad85089-f16d-4c03-a8c3-66ff9b73e3a0.svg" style="position:absolute;left:447.8px;top:4631.6px;width:37.2px;height:63.6px">
-<p  style="position:absolute;left:116px;top:4506.74px;width:271px;height:37.21px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;">фоторепортажей</p>
-<p  style="position:absolute;left:605px;top:4498px;width:188px;height:62px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:16px;line-height:1.25;letter-spacing:-0.32px;color:#171717;box-sizing:border-box;padding:0 8px 20px 0;">документальных<br>фильмов</p>
-<p  style="position:absolute;left:861px;top:4402.74px;width:429px;height:26px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#C0EAE8;">Гран-при — Учитель нашего времени</p>
-<p  style="position:absolute;left:102px;top:4788.74px;width:466px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Истории, которые заметили</p>
-<p  style="position:absolute;left:361px;top:4695.74px;width:191px;height:37.21px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;">видеоработ</p>
-<img alt="" src="assets/1d439b7d-1fed-4d6b-927e-fedc0bf551a7.svg" style="position:absolute;left:1171px;top:4681px;width:267.35px;height:228.69px">
-<div style="position:absolute;left:0;top:5859.74px;width:1440px;height:1112px;background:#2F2D24"></div>
-<div id="team" style="position:absolute;left:0;top:4855px;width:1px;height:1px"></div>
-<img alt="" src="assets/0b17d62d-52c9-4298-bc5b-66c1262e8c07.svg" style="position:absolute;left:-86px;top:4855px;width:267.35px;height:228.69px">
-<p  style="position:absolute;left:98px;top:4857px;width:160px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;z-index:2;">команда</p>
-<p  style="position:absolute;left:300px;top:4910px;width:840px;height:180px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:108px;line-height:0.9;letter-spacing:-2.16px;color:#D40436;text-align:center;">НАШИ<br>ЗВЕЗДОЧКИ</p>
-<img alt="" src="assets/05dbdc66-e71f-44a7-bfe0-3a978e217efa.svg" style="position:absolute;left:16px;top:5051.5px;width:357.5px;height:585.5px">
-<div style="position:absolute;left:663px;top:5131px;width:673.788px;height:658.271px;display:flex;align-items:center;justify-content:center">
-  <img alt="" src="assets/c48db56e-e37d-4a76-9b8f-dacb1218f858.svg" style="width:357.5px;height:585.5px;transform:rotate(132.24deg)">
-</div>
-<p  style="position:absolute;left:367px;top:5100px;width:770px;height:100px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;font-family:Actay,Inter,sans-serif;font-size:28px;line-height:1.25;letter-spacing:-0.56px;color:#2F2D24;text-align:center;align-items:center;z-index:2;">Это ребята, которые делают Studline.<br>Наши руководители и кураторы, которые всегда помогут и ответят на любые вопросы.</p>
-<div  style="position:absolute;left:66px;top:5230px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/b6020ee6-fd8d-4173-a037-448d10d60bc4.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:332px;top:5230px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/073716e0-68ec-48ce-a70b-fb5bf864905c.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:598px;top:5230px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/82cf660a-2617-403a-b895-712848f8650e.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:864px;top:5230px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/d5fc6d29-e24d-4a15-8d8b-0d274f6d82d3.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:1130px;top:5230px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/7227564d-96f1-4e47-9ef4-ee9721a8e9d1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<p  style="position:absolute;left:66px;top:5560px;width:238px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Инга Егорова</p>
-<p  style="position:absolute;left:332px;top:5560px;width:277px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Айсылу<br>Ильясова</p>
-<p  style="position:absolute;left:600px;top:5561px;width:232px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Кристина<br>Михайловна</p>
-<p  style="position:absolute;left:864px;top:5560px;width:245px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Дарья<br>Емельянова</p>
-<p  style="position:absolute;left:1135px;top:5561px;width:223px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Ксения Рижак</p>
-<p  style="position:absolute;left:66px;top:5622px;width:238px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Основатель медиацентра Studline</p>
-<p  style="position:absolute;left:332px;top:5644px;width:277px;height:96px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Руководитель медиацентра<br>и куратор направления «Видео»</p>
-<p  style="position:absolute;left:598px;top:5644px;width:232px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «SMM»</p>
-<p  style="position:absolute;left:864px;top:5643px;width:226px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Фото»</p>
-<p  style="position:absolute;left:1130px;top:5518px;width:259px;height:152px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Дизайн»</p>
-<div id="connect" style="position:absolute;left:0;top:5859px;width:1px;height:1px"></div>
-<div  style="position:absolute;left:-12px;top:5859px;width:698px;height:433px;overflow:hidden;"><img alt="" src="assets/e3a926a1-3664-49a5-9c4f-39c1184eade4.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;"></div>
-<div  style="position:absolute;left:686px;top:5861px;width:754px;height:503px;overflow:hidden;"><img alt="" src="assets/676270e4-131e-4149-b28a-fc1f68e043f0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
-<div  style="position:absolute;left:-12px;top:6292px;width:457px;height:640px;overflow:hidden;"><img alt="" src="assets/0e68ae62-4871-4d34-8d4d-d82b89fc4492.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
-<div  style="position:absolute;left:373px;top:6241px;width:476px;height:339px;overflow:hidden;"><img alt="" src="assets/2033c48e-f92c-4dfa-a2cb-9cbbfafd54ec.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
-<div  style="position:absolute;left:669px;top:6303px;width:788px;height:463px;overflow:hidden;"><img alt="" src="assets/74d99092-19b8-4a5c-85a3-222ca9318b77.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;"></div>
-<div  style="position:absolute;left:332px;top:6580px;width:558px;height:372px;overflow:hidden;"><img alt="" src="assets/13ae056a-8ffd-4217-bb57-5f56ec00f644.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
-<div  style="position:absolute;left:924px;top:6682px;width:516px;height:344px;overflow:hidden;"><img alt="" src="assets/7f932015-6f89-4efc-bad0-c3fbb07154a2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;"></div>
-<div  style="position:absolute;left:762px;top:6737px;width:324px;height:215px;overflow:hidden;"><img alt="" src="assets/84aa7583-b2b9-40b0-9562-8419d5b93c88.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
-<img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:-16px;top:6652px;width:267.35px;height:228.69px">
-<img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:529px;top:5899px;width:267.35px;height:228.69px">
-<img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:1182px;top:6650px;width:267.35px;height:228.69px">
-<div style="position:absolute;left:0;top:5859px;width:1440px;height:1113px;background:rgba(47,45,36,0.6)"></div>
-<p  style="position:absolute;left:96px;top:5917px;width:504px;height:392px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:130px;line-height:0.75;letter-spacing:-2.6px;color:#FCFBF4;">Твой<br><br>начинается здесь</p>
-<p  style="position:absolute;left:102px;top:6025px;width:362px;height:101px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro','Bebas Neue','Oswald',sans-serif;font-size:134.457px;line-height:0.75;letter-spacing:-2.689px;color:#FA4C41;">CONNECT</p>
-<p  style="position:absolute;left:105px;top:6375px;width:809px;height:114px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#F2F0F1;">Мечтал попробовать себя в репортерстве или просто хорошо пишешь тексты? Стань частичкой нашей тёплой команды медийщиков)</p>
-<button type="button" style="position:absolute;left:102px;top:6541px;width:275.647px;height:71px;background:#FA4C41;border:0;border-radius:27.565px;padding:0;cursor:default">
-  <span style="position:absolute;left:29.24px;top:20.05px;width:217px;height:32px;display:flex;align-items:flex-end;font-family:Actay,Inter,sans-serif;font-size:26.729px;line-height:1.2;letter-spacing:-0.535px;color:#FFFFFF">узнать о наборе</span>
-</button>
-<p  style="position:absolute;left:1177px;top:5910px;width:156px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-transform:uppercase;">connect</p>
-<div style="position:absolute;left:0;top:6802px;width:1440px;height:427px;background:#C0EAE8"></div>
-<h2 id="contacts" style="position:absolute;left:96px;top:6845px;width:max-content;height:auto;margin:0;padding:0;border:0;font-family:'Bebas Neue Pro',Oswald,'Bebas Neue',sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;z-index:5;">НА<br>СВЯЗИ</h2>
-<p  style="position:absolute;left:560px;top:6971px;width:628px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Inter,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;z-index:5;">Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.</p>
-<img alt="" src="assets/975f737c-bfcf-4c2f-8e4c-560392cce64a.svg" style="position:absolute;left:-31px;top:7167px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">
-<img alt="" src="assets/2d88234f-ea7c-441e-9cab-3b9f7e972d79.svg" style="position:absolute;left:1221px;top:6729px;width:256.69px;height:265.4px">
-</main>
-</div>
-<script>
-(function () {
-  var PAGE_H = 7229;
-  var page = document.getElementById('page');
-  var stage = document.getElementById('stage');
-  var toggle = document.getElementById('mnav-toggle');
-  var panel = document.getElementById('mnav-panel');
-  function lockPageScroll() {
-    if (page && page.scrollTop) page.scrollTop = 0;
-  }
-  function clearHash() {
-    if (!location.hash) return;
-    history.replaceState(null, '', location.pathname + location.search);
-  }
-  function goHome(e) {
-    if (e) e.preventDefault();
-    lockPageScroll();
-    clearHash();
-    var root = document.documentElement;
-    var prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    root.style.scrollBehavior = prev;
-    clearHash();
-    if (panel) {
-      panel.classList.remove('open');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    }
-  }
-  function clearHashIfTop() {
-    if ((window.scrollY || window.pageYOffset || 0) < 2) clearHash();
-  }
-  function fit() {
-    var cw = document.documentElement.clientWidth || window.innerWidth;
-    // Always match viewport width: scale down on mobile, scale up on >1440
-    // so large screens (1920/2560) have no cream/white side letterboxing.
-    var s = cw / 1440;
-    var topnav = document.getElementById('topnav');
-    page.style.transformOrigin = 'top left';
-    page.style.transform = 'scale(' + s + ')';
-    page.style.marginLeft = '0';
-    stage.style.height = Math.ceil(PAGE_H * s) + 'px';
-    if (topnav) {
-      topnav.style.transform = 'scale(' + s + ')';
-      topnav.style.left = '0';
-    }
-    if (cw > 900) {
-      document.documentElement.style.scrollPaddingTop = Math.round(94 * s) + 'px';
-    } else {
-      document.documentElement.style.scrollPaddingTop = '';
-    }
-    lockPageScroll();
-  }
-  fit();
-  window.addEventListener('resize', fit);
-  window.addEventListener('hashchange', lockPageScroll);
-  window.addEventListener('scroll', function () {
-    lockPageScroll();
-    clearHashIfTop();
-  }, {passive: true});
-  document.querySelectorAll('.nav-home').forEach(function (a) {
-    a.addEventListener('click', goHome);
-  });
-  document.querySelectorAll('#topnav a[href^="#"], #mnav-panel a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      // hash nav can scroll #page before paint; reset now and after smooth scroll
-      lockPageScroll();
-      requestAnimationFrame(lockPageScroll);
-      setTimeout(lockPageScroll, 0);
-      setTimeout(lockPageScroll, 100);
-      setTimeout(lockPageScroll, 400);
-      setTimeout(lockPageScroll, 900);
-    });
-  });
-  if (toggle && panel) {
-    toggle.addEventListener('click', function () {
-      var open = panel.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    panel.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        panel.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-})();
-</script>
+  </footer>
 </body>
 </html>
