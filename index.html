@@ -344,7 +344,8 @@
       color: #FCFBF4;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
+      align-items: center;
     }
     .m-hero-bg {
       position: absolute; inset: 0;
@@ -363,7 +364,7 @@
       background: linear-gradient(180deg, rgba(47,45,36,0.35) 0%, rgba(47,45,36,0.88) 55%, #2F2D24 100%);
       pointer-events: none;
     }
-    .m-hero-content { position: relative; z-index: 1; text-align: center; padding-bottom: 1.5rem; }
+    .m-hero-content { position: relative; z-index: 1; text-align: center; padding-bottom: 0; width: 100%; max-width: 36rem; margin: 0 auto; }
     .m-hero-title {
       margin: 0;
       font-family: 'Bebas Neue Pro', Oswald, sans-serif;
@@ -542,7 +543,8 @@
     .m-band--connect {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
+      align-items: center;
       background: #2F2D24;
       color: #FCFBF4;
     }
@@ -561,13 +563,14 @@
       background: linear-gradient(180deg, rgba(47,45,36,0.55), rgba(47,45,36,0.92));
       pointer-events: none;
     }
-    .m-connect-content { position: relative; z-index: 1; }
+    .m-connect-content { position: relative; z-index: 1; text-align: center; width: 100%; max-width: 36rem; margin: 0 auto; }
     .m-connect-title {
       margin: 0 0 0.85rem;
       font-family: 'Bebas Neue Pro', Oswald, sans-serif;
       font-size: clamp(2.6rem, 14vw, 3.6rem);
       line-height: 0.85;
       letter-spacing: -0.02em;
+      text-align: center;
     }
     .m-connect-title em {
       font-style: normal;
@@ -575,10 +578,11 @@
       display: block;
     }
     .m-connect-lead {
-      margin: 0 0 1.15rem;
+      margin: 0 auto 1.15rem;
       font-size: 0.95rem;
       line-height: 1.35;
       max-width: 36rem;
+      text-align: center;
     }
 
     .m-band--team { padding-bottom: 2.5rem; }
@@ -728,7 +732,7 @@
     </div>
     <div class="m-connect-scrim" aria-hidden="true"></div>
     <div class="m-connect-content">
-      <p class="m-eyebrow" style="text-align:left;color:#FCFBF4;">Connect</p>
+      <p class="m-eyebrow" style="text-align:center;color:#FCFBF4;">Connect</p>
       <h2 class="m-connect-title">Твой<em>CONNECT</em>начинается здесь</h2>
       <p class="m-connect-lead">Мечтал попробовать себя в репортерстве или просто хорошо пишешь тексты? Стань частичкой нашей тёплой команды медийщиков)</p>
       <a class="m-cta" href="#m-contacts">узнать о наборе</a>
