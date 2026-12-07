@@ -667,7 +667,10 @@ button:focus-visible {
 /* ---------- Block 4: Reports ---------- */
 .band--reports {
   background: var(--bg-dark);
-  padding-block: clamp(2.5rem, 5vh, 4rem);
+  height: max(540px, calc(100svh - var(--header-h)));
+  min-height: max(540px, calc(100svh - var(--header-h)));
+  padding-block: 0;
+  container-type: size;
 }
 
 .reports-collage {
@@ -691,23 +694,23 @@ button:focus-visible {
   object-fit: cover;
 }
 
-.rep-photo--coral { border: 5px solid var(--accent-coral); }
-.rep-photo--mint { border: 7px solid var(--accent-mint); }
+.rep-photo--coral { border: clamp(3px, 0.4cqw, 5px) solid var(--accent-coral); }
+.rep-photo--mint { border: clamp(4px, 0.55cqw, 7px) solid var(--accent-mint); }
 
-/* Connected photo wreath — wraps closely around the center text & top-right eyebrow without overlapping letters */
-.rp-1  { left: 2%;     top: 2%;      width: 15.5%; aspect-ratio: 3/4;   transform: rotate(-5deg); }
-.rp-5  { left: 11.5%;  top: 13%;     width: 10%;   aspect-ratio: 3/4;   transform: rotate(2.2deg); }
-.rp-2  { left: 22%;    top: -3%;     width: 21%;   aspect-ratio: 3/2;   transform: rotate(-2.8deg); }
-.rp-3  { left: 53%;    top: -3%;     width: 21%;   aspect-ratio: 3/2;   transform: rotate(3deg); }
-.rp-4  { right: 2.5%;  top: 13%;     width: 15.5%; aspect-ratio: 3/4;   transform: rotate(5.2deg); }
-.rp-6  { left: 3.5%;   top: 38%;     width: 18.5%; aspect-ratio: 4/3;   transform: rotate(3.5deg); }
-.rp-7  { right: 4%;    top: 37%;     width: 18.5%; aspect-ratio: 4/3;   transform: rotate(-2.5deg); }
-.rp-8  { right: 1%;    top: 52%;     width: 12%;   aspect-ratio: 3/4;   transform: rotate(3.2deg); }
-.rp-9  { left: 4%;     bottom: 3%;   width: 14.5%; aspect-ratio: 3/4;   transform: rotate(-5deg); }
-.rp-10 { left: 18%;    bottom: 2%;   width: 21.5%; aspect-ratio: 3/2;   transform: rotate(1.8deg); }
-.rp-11 { left: 40%;    bottom: -4.5%;width: 20%;   aspect-ratio: 16/10; }
-.rp-12 { right: 18%;   bottom: 2%;   width: 21.5%; aspect-ratio: 3/2;   transform: rotate(-2deg); }
-.rp-13 { right: 4.5%;  bottom: 3%;   width: 14%;   aspect-ratio: 3/4;   transform: rotate(-3deg); }
+/* Connected photo wreath — locked in cqw/cqh so it wraps around [21cqw..79cqw] x [22cqh..78cqh] at any desktop aspect ratio */
+.rp-1  { left: 1.5cqw;  top: 2cqh;     width: 15cqw;   max-height: 36cqh; aspect-ratio: 3/4;   transform: rotate(-5deg); }
+.rp-5  { left: 11cqw;   top: 13cqh;    width: 9.5cqw;  max-height: 25cqh; aspect-ratio: 3/4;   transform: rotate(2.2deg); }
+.rp-2  { left: 21cqw;   top: -2cqh;    height: 22cqh;  width: auto; max-width: 23cqw; aspect-ratio: 3/2; transform: rotate(-2.8deg); }
+.rp-3  { left: 52cqw;   top: -2cqh;    height: 22cqh;  width: auto; max-width: 23cqw; aspect-ratio: 3/2; transform: rotate(3deg); }
+.rp-4  { right: 2cqw;   top: 14cqh;    width: 15cqw;   max-height: 34cqh; aspect-ratio: 3/4;   transform: rotate(5.2deg); }
+.rp-6  { left: 2.5cqw;  top: 38cqh;    width: 18cqw;   max-height: 25cqh; aspect-ratio: 4/3;   transform: rotate(3.5deg); }
+.rp-7  { right: 3cqw;   top: 37cqh;    width: 17.5cqw; max-height: 25cqh; aspect-ratio: 4/3;   transform: rotate(-2.5deg); }
+.rp-8  { right: 1cqw;   top: 53cqh;    width: 11.5cqw; max-height: 27cqh; aspect-ratio: 3/4;   transform: rotate(3.2deg); }
+.rp-9  { left: 3cqw;    bottom: 3cqh;  width: 14cqw;   max-height: 33cqh; aspect-ratio: 3/4;   transform: rotate(-5deg); }
+.rp-10 { left: 17cqw;   bottom: 1cqh;  height: 23cqh;  width: auto; max-width: 23cqw; aspect-ratio: 3/2; transform: rotate(1.8deg); }
+.rp-11 { left: 40cqw;   bottom: -4cqh; height: 21cqh;  width: auto; max-width: 20cqw; aspect-ratio: 16/10; }
+.rp-12 { right: 17cqw;  bottom: 1cqh;  height: 23cqh;  width: auto; max-width: 23cqw; aspect-ratio: 3/2; transform: rotate(-2deg); }
+.rp-13 { right: 3.5cqw; bottom: 3cqh;  width: 13.5cqw; max-height: 32cqh; aspect-ratio: 3/4;   transform: rotate(-3deg); }
 
 .reports-scrim {
   position: absolute;
@@ -730,10 +733,10 @@ button:focus-visible {
   height: auto;
 }
 
-.rep-doodle--mic   { left: 46.2%; top: 4%;     width: 38px; }
-.rep-doodle--cam   { right: 18%;  top: 56%;    width: 74px; }
-.rep-doodle--clap  { left: 16%;   bottom: 4%;  width: 60px; }
-.rep-doodle--scrib { right: 34%;  bottom: 18%; width: 92px; transform: rotate(28deg); }
+.rep-doodle--mic   { left: 46cqw; top: 3.5cqh; width: clamp(26px, 2.8cqw, 40px); }
+.rep-doodle--cam   { right: 17.5cqw; top: 55cqh; width: clamp(50px, 5.2cqw, 74px); }
+.rep-doodle--clap  { left: 15cqw; bottom: 4cqh; width: clamp(42px, 4.2cqw, 60px); }
+.rep-doodle--scrib { right: 33cqw; bottom: 17cqh; width: clamp(64px, 6.4cqw, 92px); transform: rotate(28deg); }
 
 .band--reports > .container {
   align-self: stretch;
@@ -751,20 +754,21 @@ button:focus-visible {
 
 .reports-eyebrow {
   position: absolute;
-  top: 0;
-  right: clamp(1rem, 3vw, 2.5rem);
+  top: 4.5cqh;
+  right: 4cqw;
   margin: 0;
 }
 
 .reports-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-size: clamp(1.85rem, min(4.3cqw, 7.6cqh), 4.25rem);
+  max-width: 56cqw;
   line-height: 0.96;
   letter-spacing: -0.02em;
   color: var(--accent-crimson);
   text-transform: uppercase;
-  margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+  margin-bottom: clamp(0.65rem, 2.2cqh, 1.6rem);
 }
 
 .reports-title span {
@@ -774,28 +778,34 @@ button:focus-visible {
 
 .reports-card {
   width: 100%;
-  max-width: 740px;
-  padding: clamp(1.35rem, 3vw, 2.1rem) clamp(1.35rem, 3.5vw, 2.75rem);
+  max-width: min(55cqw, 720px);
+  padding: clamp(0.85rem, 2.5cqh, 2rem) clamp(1rem, 2.8cqw, 2.5rem);
   background: var(--bg-cream);
   border-radius: var(--radius-lg);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+  margin-bottom: clamp(0.75rem, 2.4cqh, 1.85rem);
 }
 
 .reports-card-main {
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-size: clamp(0.88rem, min(1.25cqw, 2.25cqh), 1.2rem);
   line-height: 1.35;
   letter-spacing: -0.02em;
   color: var(--ink-dark);
 }
 
 .reports-card-sub {
-  margin-top: 0.9rem;
-  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  margin-top: clamp(0.45rem, 1.2cqh, 0.9rem);
+  font-size: clamp(0.82rem, min(1.15cqw, 2.05cqh), 1.12rem);
   font-style: italic;
   line-height: 1.35;
   letter-spacing: -0.02em;
   color: var(--accent-coral);
+}
+
+.band--reports .btn-cta {
+  min-height: clamp(40px, 6.2cqh, 52px);
+  padding: clamp(0.5rem, 1.2cqh, 0.85rem) clamp(1.5rem, 2.4cqw, 2.1rem);
+  font-size: clamp(0.92rem, min(1.2cqw, 2.1cqh), 1.15rem);
 }
 
 /* ---------- Block 5: Achievements ---------- */
@@ -1300,13 +1310,14 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .reports-collage .rp-5,
-  .reports-collage .rp-6,
-  .reports-collage .rp-7,
-  .reports-collage .rp-8,
-  .reports-collage .rp-10,
-  .reports-collage .rp-11 {
-    opacity: 0.45;
+  .band--reports {
+    container-type: normal;
+    height: auto;
+    min-height: auto;
+    padding-block: 3.25rem;
+  }
+  .reports-collage .rep-photo {
+    opacity: 0.32;
   }
   .reports-doodles {
     display: none;
@@ -1315,6 +1326,28 @@ button:focus-visible {
     position: static;
     align-self: flex-start;
     margin-bottom: 0.75rem;
+  }
+  .reports-title {
+    font-size: clamp(2.1rem, 8.5vw, 3.2rem);
+    max-width: 100%;
+    margin-bottom: 1.15rem;
+  }
+  .reports-card {
+    max-width: 100%;
+    padding: 1.35rem 1.25rem;
+    margin-bottom: 1.35rem;
+  }
+  .reports-card-main {
+    font-size: 1rem;
+  }
+  .reports-card-sub {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+  }
+  .band--reports .btn-cta {
+    min-height: 48px;
+    padding: 0.75rem 1.85rem;
+    font-size: 1rem;
   }
 
   .connect-collage {
