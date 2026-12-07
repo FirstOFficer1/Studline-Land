@@ -136,6 +136,148 @@
 
   #hero-fill { z-index: 0; }
   #after-hero { z-index: 1; }
+
+  .dir-card {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    appearance: none;
+    -webkit-appearance: none;
+    z-index: 4;
+    box-sizing: border-box;
+  }
+  .dir-card:focus-visible {
+    outline: 3px solid #FA4C41;
+    outline-offset: 3px;
+  }
+  .dir-card .dir-kicker {
+    position: absolute;
+    left: 34px;
+    top: 28px;
+    margin: 0;
+    font-family: Andy, Caveat, cursive;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.64px;
+    white-space: nowrap;
+  }
+  .dir-card.dir-card--mint .dir-kicker { color: #345856; }
+  .dir-card.dir-card--pink .dir-kicker { color: #D40436; }
+  .dir-card .dir-name {
+    position: absolute;
+    left: 34px;
+    right: 28px;
+    bottom: 36px;
+    margin: 0;
+    font-family: 'Bebas Neue Pro', Oswald, sans-serif;
+    font-size: 64px;
+    line-height: 0.95;
+    letter-spacing: -1.28px;
+    color: #2F2D24;
+    text-transform: lowercase;
+  }
+  .dir-card[data-dir="smm"] .dir-name {
+    font-size: 52px;
+    line-height: 0.9;
+    letter-spacing: -1.04px;
+    transform: scaleX(0.9);
+    transform-origin: left bottom;
+  }
+  .dir-card[data-dir="podcasts"] .dir-name {
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -0.88px;
+    transform: scaleX(0.75);
+    transform-origin: left bottom;
+  }
+  .dir-card[data-dir="smm"] .dir-kicker { font-size: 24px; letter-spacing: -0.48px; transform: scaleX(0.92); transform-origin: left center; }
+  .dir-card .dir-icon {
+    position: absolute;
+    right: 22px;
+    top: 28px;
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  /* Fullscreen direction viewer — fixed to real viewport, not scaled #page */
+  #dir-fs {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    align-items: stretch;
+    justify-content: stretch;
+    background: #2F2D24;
+  }
+  #dir-fs.is-open { display: flex; }
+  body.dir-fs-open { overflow: hidden; }
+  #dir-fs .dir-fs-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(24px, 6vw, 72px);
+    position: relative;
+    overflow: hidden;
+  }
+  #dir-fs.dir-fs--mint .dir-fs-panel { background: #C0EAE8; color: #2F2D24; }
+  #dir-fs.dir-fs--pink .dir-fs-panel { background: #FFE4E9; color: #2F2D24; }
+  #dir-fs .dir-fs-close {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+  }
+  #dir-fs .dir-fs-kicker {
+    margin: 0 0 1rem;
+    font-family: Andy, Caveat, cursive;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  #dir-fs.dir-fs--mint .dir-fs-kicker { color: #345856; }
+  #dir-fs.dir-fs--pink .dir-fs-kicker { color: #D40436; }
+  #dir-fs .dir-fs-name {
+    margin: 0;
+    font-family: 'Bebas Neue Pro', Oswald, sans-serif;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-transform: lowercase;
+    max-width: 14ch;
+  }
+  #dir-fs .dir-fs-lead {
+    margin: 1.25rem 0 0;
+    max-width: 36rem;
+    font-family: Actay, Onest, system-ui, sans-serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  #dir-fs .dir-fs-icon {
+    position: absolute;
+    right: clamp(24px, 8vw, 96px);
+    top: clamp(72px, 14vh, 140px);
+    width: clamp(120px, 22vw, 240px);
+    height: auto;
+    opacity: 0.95;
+    pointer-events: none;
+  }
   button, a { font: inherit; }
   @media (max-width: 900px) {
     html { scroll-padding-top: 56px; }
@@ -264,27 +406,36 @@
 <p  style="position:absolute;left:116px;top:890px;width:1043px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
 <p  style="position:absolute;left:116px;top:890px;width:1043px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#FA4C41;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
 <p  style="position:absolute;left:156px;top:1046px;width:693px;height:100px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;">Шесть способов рассказать историю. Выбирай тот, который ближе тебе</p>
-<div style="position:absolute;left:122px;top:1193px;width:383px;height:312px;background:#C0EAE8;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:527px;top:1193px;width:385px;height:312px;background:#FFE4E9;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:935px;top:1193px;width:383px;height:312px;background:#C0EAE8;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:122px;top:1524px;width:383px;height:312px;background:#FFE4E9;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:527px;top:1524px;width:385px;height:312px;background:#C0EAE8;border-radius:20px;overflow:hidden"></div>
-<div style="position:absolute;left:935px;top:1524px;width:383px;height:312px;background:#FFE4E9;border-radius:20px;overflow:hidden"></div>
-<p  style="position:absolute;left:156px;top:1228px;width:163px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,Caveat,cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#345856;white-space:nowrap;">01 / ВИДЕТЬ</p>
-<p  style="position:absolute;left:567px;top:1228px;width:188px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,Caveat,cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#D40436;white-space:nowrap;">02 / СНИМАТЬ</p>
-<p  style="position:absolute;left:973px;top:1228px;width:223px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,Caveat,cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#345856;white-space:nowrap;">03 / СОЗДАВАТЬ</p>
-<p  style="position:absolute;left:156px;top:1552px;width:203px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,Caveat,cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#D40436;white-space:nowrap;">04 / ОЖИВЛЯТЬ</p>
-<p  style="position:absolute;left:567px;top:1552px;width:300px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,Caveat,cursive;font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#345856;white-space:nowrap;transform:scaleX(0.92);transform-origin:left center;">05 / РАССКАЗЫВАТЬ</p>
-<p  style="position:absolute;left:973px;top:1552px;width:198px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Andy,Caveat,cursive;font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#D40436;white-space:nowrap;">06 / ГОВОРИТЬ</p>
-<p  style="position:absolute;left:156px;top:1402px;width:100px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">ФОТО</p>
-<p  style="position:absolute;left:567px;top:1402px;width:123px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">ВИДЕО</p>
-<p  style="position:absolute;left:973px;top:1402px;width:147px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">ДИЗАЙН</p>
-<p  style="position:absolute;left:156px;top:1724px;width:300px;height:77px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:64px;line-height:1.2;letter-spacing:-1.28px;color:#2F2D24;text-align:center;align-items:center;text-transform:lowercase;">МОУШН-ДИЗАЙН</p>
-<p  style="position:absolute;left:567px;top:1690px;width:250px;height:96px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:52px;line-height:0.9;letter-spacing:-1.04px;color:#2F2D24;text-align:left;align-items:flex-start;text-transform:lowercase;transform:scaleX(0.9);transform-origin:left bottom;z-index:2;">SMM И<br>КОПИРАЙТИНГ</p>
-<img alt="" src="assets/0daa7a96-8476-4c59-8342-3dbcbe474107.svg" style="position:absolute;left:359px;top:1262px;width:957.85px;height:456.6px;z-index:1">
-<img alt="" src="assets/doodle-smiley-mint.svg" style="position:absolute;left:485px;top:1645px;width:110px;height:110px;z-index:3;pointer-events:none">
-<img alt="" src="assets/doodle-star-mint.svg" style="position:absolute;left:1210px;top:1625px;width:120px;height:120px;z-index:3;pointer-events:none">
-<p  style="position:absolute;left:955px;top:1668px;width:210px;height:140px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:44px;line-height:1;letter-spacing:-0.88px;color:#2F2D24;text-align:left;align-items:flex-start;text-transform:lowercase;transform:scaleX(0.75);transform-origin:left bottom;z-index:2;">ПОДКАСТЫ И<br>РЕПОРТЁРСТВО</p>
+<button type="button" class="dir-card dir-card--mint dir-open" data-dir="photo" data-tone="mint" data-kicker="01 / ВИДЕТЬ" data-name="фото" data-icon="assets/svg/dir-photo.svg" data-lead="Снимай моменты университета так, чтобы хотелось пересмотреть." style="left:122px;top:1193px;width:383px;height:312px;background:#C0EAE8" aria-label="Открыть направление: фото">
+  <span class="dir-kicker">01 / ВИДЕТЬ</span>
+  <img class="dir-icon" src="assets/svg/dir-photo.svg" alt="" decoding="async">
+  <span class="dir-name">фото</span>
+</button>
+<button type="button" class="dir-card dir-card--pink dir-open" data-dir="video" data-tone="pink" data-kicker="02 / СНИМАТЬ" data-name="видео" data-icon="assets/svg/dir-video.svg" data-lead="Делай ролики с мероприятий, интервью и промо, которые смотрят до конца." style="left:527px;top:1193px;width:385px;height:312px;background:#FFE4E9" aria-label="Открыть направление: видео">
+  <span class="dir-kicker">02 / СНИМАТЬ</span>
+  <img class="dir-icon" src="assets/svg/dir-video.svg" alt="" decoding="async">
+  <span class="dir-name">видео</span>
+</button>
+<button type="button" class="dir-card dir-card--mint dir-open" data-dir="design" data-tone="mint" data-kicker="03 / СОЗДАВАТЬ" data-name="дизайн" data-icon="assets/svg/dir-design.svg" data-lead="Собирай визуальный язык событий: афиши, обложки, айдентика." style="left:935px;top:1193px;width:383px;height:312px;background:#C0EAE8" aria-label="Открыть направление: дизайн">
+  <span class="dir-kicker">03 / СОЗДАВАТЬ</span>
+  <img class="dir-icon" src="assets/svg/dir-design.svg" alt="" decoding="async">
+  <span class="dir-name">дизайн</span>
+</button>
+<button type="button" class="dir-card dir-card--pink dir-open" data-dir="motion" data-tone="pink" data-kicker="04 / ОЖИВЛЯТЬ" data-name="моушн-дизайн" data-icon="assets/doodle-smiley-mint.svg" data-lead="Оживляй статику: титры, переходы, motion для соцсетей и сцены." style="left:122px;top:1524px;width:383px;height:312px;background:#FFE4E9" aria-label="Открыть направление: моушн-дизайн">
+  <span class="dir-kicker">04 / ОЖИВЛЯТЬ</span>
+  <img class="dir-icon" src="assets/doodle-smiley-mint.svg" alt="" decoding="async">
+  <span class="dir-name">моушн-дизайн</span>
+</button>
+<button type="button" class="dir-card dir-card--mint dir-open" data-dir="smm" data-tone="mint" data-kicker="05 / РАССКАЗЫВАТЬ" data-name="smm и копирайтинг" data-icon="assets/svg/dir-smm.svg" data-lead="Веди голос сообществ вуза: тексты, посты, серии и тон коммуникации." style="left:527px;top:1524px;width:385px;height:312px;background:#C0EAE8" aria-label="Открыть направление: smm и копирайтинг">
+  <span class="dir-kicker">05 / РАССКАЗЫВАТЬ</span>
+  <img class="dir-icon" src="assets/svg/dir-smm.svg" alt="" decoding="async">
+  <span class="dir-name">smm и<br>копирайтинг</span>
+</button>
+<button type="button" class="dir-card dir-card--pink dir-open" data-dir="podcasts" data-tone="pink" data-kicker="06 / ГОВОРИТЬ" data-name="подкасты и репортёрство" data-icon="assets/doodle-star-mint.svg" data-lead="Говори в эфир: подкасты, репортажи и истории от первого лица." style="left:935px;top:1524px;width:383px;height:312px;background:#FFE4E9" aria-label="Открыть направление: подкасты и репортёрство">
+  <span class="dir-kicker">06 / ГОВОРИТЬ</span>
+  <img class="dir-icon" src="assets/doodle-star-mint.svg" alt="" decoding="async">
+  <span class="dir-name">подкасты и<br>репортёрство</span>
+</button>
 <div id="reports" style="position:absolute;left:0;top:1962px;width:1440px;height:1153px;background:#2F2D24"></div>
 <div style="position:absolute;left:1115.57px;top:2015.51px;width:271.464px;height:355.265px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:236.732px;height:331.425px;transform:rotate(6.26deg);box-sizing:border-box;border:6.041px solid #FA4C41">
@@ -457,6 +608,16 @@
 </div>
 </main>
 </div>
+<div id="dir-fs" class="dir-fs" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dir-fs-name">
+  <div class="dir-fs-panel">
+    <button type="button" class="dir-fs-close" id="dir-fs-close" aria-label="Закрыть направление">×</button>
+    <img class="dir-fs-icon" id="dir-fs-icon" alt="" decoding="async">
+    <p class="dir-fs-kicker" id="dir-fs-kicker"></p>
+    <h2 class="dir-fs-name" id="dir-fs-name"></h2>
+    <p class="dir-fs-lead" id="dir-fs-lead"></p>
+  </div>
+</div>
+
 <script>
 (function () {
   var BASE_H = 7229;
@@ -540,6 +701,45 @@
       setTimeout(lockPageScroll, 400);
       setTimeout(lockPageScroll, 900);
     });
+  });
+
+  // Directions: click-to-fullscreen (viewport overlay; does not extend page scroll)
+  var dirFs = document.getElementById('dir-fs');
+  var dirFsClose = document.getElementById('dir-fs-close');
+  var dirFsKicker = document.getElementById('dir-fs-kicker');
+  var dirFsName = document.getElementById('dir-fs-name');
+  var dirFsLead = document.getElementById('dir-fs-lead');
+  var dirFsIcon = document.getElementById('dir-fs-icon');
+  var dirLastFocus = null;
+  function openDirFs(btn) {
+    if (!dirFs || !btn) return;
+    dirLastFocus = btn;
+    dirFsKicker.textContent = btn.getAttribute('data-kicker') || '';
+    dirFsName.textContent = btn.getAttribute('data-name') || '';
+    dirFsLead.textContent = btn.getAttribute('data-lead') || '';
+    dirFsIcon.src = btn.getAttribute('data-icon') || '';
+    dirFs.classList.remove('dir-fs--mint', 'dir-fs--pink');
+    dirFs.classList.add('dir-fs--' + (btn.getAttribute('data-tone') || 'mint'));
+    dirFs.hidden = false;
+    dirFs.setAttribute('aria-hidden', 'false');
+    dirFs.classList.add('is-open');
+    document.body.classList.add('dir-fs-open');
+    if (dirFsClose) dirFsClose.focus();
+  }
+  function closeDirFs() {
+    if (!dirFs || !dirFs.classList.contains('is-open')) return;
+    dirFs.classList.remove('is-open');
+    dirFs.hidden = true;
+    dirFs.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('dir-fs-open');
+    if (dirLastFocus && dirLastFocus.focus) dirLastFocus.focus();
+  }
+  document.querySelectorAll('.dir-open').forEach(function (btn) {
+    btn.addEventListener('click', function () { openDirFs(btn); });
+  });
+  if (dirFsClose) dirFsClose.addEventListener('click', closeDirFs);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDirFs();
   });
   if (toggle && panel) {
     toggle.addEventListener('click', function () {
