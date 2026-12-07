@@ -569,6 +569,16 @@
       align-items: center;
       background: #2F2D24;
       color: #FCFBF4;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .m-band--connect .m-connect-content {
+      padding-left: 1.1rem;
+      padding-right: 1.1rem;
+      box-sizing: border-box;
+    }
+    .m-band--connect .m-connect-bg {
+      left: 0; right: 0; width: 100%;
     }
     .m-connect-bg {
       position: absolute; inset: 0;
@@ -1063,6 +1073,9 @@
 <p  style="position:absolute;left:864px;top:4838px;width:226px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Фото»</p>
 <p  style="position:absolute;left:1130px;top:4839px;width:259px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Дизайн»</p>
 <div id="connect" style="position:absolute;left:0;top:5002px;width:1px;height:1px"></div>
+<div data-connect-bleed="1" data-band="connect" style="position:absolute;left:0;top:5002px;width:1440px;height:943px;overflow:hidden;z-index:0;pointer-events:none">
+  <img alt="" src="assets/676270e4-131e-4149-b28a-fc1f68e043f0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(0.55);">
+</div>
 <div  style="position:absolute;left:-12px;top:5002px;width:698px;height:433px;overflow:hidden;"><img alt="" src="assets/e3a926a1-3664-49a5-9c4f-39c1184eade4.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;"></div>
 <div  style="position:absolute;left:686px;top:5004px;width:754px;height:503px;overflow:hidden;"><img alt="" src="assets/676270e4-131e-4149-b28a-fc1f68e043f0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
 <div  style="position:absolute;left:-12px;top:5435px;width:457px;height:640px;overflow:hidden;"><img alt="" src="assets/0e68ae62-4871-4d34-8d4d-d82b89fc4492.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
@@ -1253,12 +1266,16 @@
       shell.style.top = layoutStarts[i] + 'px';
       shell.style.height = target + 'px';
       inner.style.height = natural + 'px';
+      // scaleY only: keep full 1440 width (no side letterboxing / dark stripes)
       if (k < 0.999) {
-        inner.style.transform = 'scale(' + k + ')';
+        inner.style.transform = 'scaleY(' + k + ')';
+        inner.style.transformOrigin = 'top center';
         inner.style.width = '1440px';
+        inner.style.left = '0';
       } else {
         inner.style.transform = 'none';
         inner.style.width = '1440px';
+        inner.style.left = '0';
       }
 
       // Stretch full-bleed backgrounds inside this section to the natural height
