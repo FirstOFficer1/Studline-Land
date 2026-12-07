@@ -374,13 +374,35 @@
       color: #FCFBF4;
     }
     .m-hero-sub {
-      margin: -0.35em 0 0.75rem;
+      margin: 0.2rem 0 0.9rem;
       font-family: 'Bebas Neue Pro', Oswald, sans-serif;
       font-size: clamp(2rem, 10vw, 2.8rem);
       line-height: 1;
       color: #FA4C41;
       letter-spacing: -0.02em;
     }
+    .m-hero-title { line-height: 0.92; }
+    .m-scroll-down {
+      position: absolute;
+      left: 50%;
+      bottom: 1.1rem;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(252,251,244,0.75);
+      background: rgba(47,45,36,0.35);
+      color: #FCFBF4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .m-scroll-down svg { width: 1.25rem; height: 1.25rem; }
+    .m-connect-title { line-height: 0.95; }
+    .m-connect-title em { margin: 0.12em 0; }
     .m-hero-lead {
       margin: 0 auto;
       max-width: 34rem;
@@ -648,6 +670,9 @@
       <p class="m-hero-sub">медиацентр</p>
       <p class="m-hero-lead">Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.</p>
     </div>
+    <a class="m-scroll-down" href="#m-tasks" aria-label="К следующему блоку">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
   </section>
 
   <section class="m-band m-band--cream" id="m-tasks">
@@ -825,9 +850,9 @@
       <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
       <img alt="" src="assets/94ab1579-01ac-4a9c-8a31-099fbba8b82d.svg">
     </div>
-<p  style="position:absolute;left:435px;top:350px;width:546px;height:240px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-weight:400;font-size:200px;line-height:1.2;letter-spacing:-4px;color:#FCFBF4;text-align:center;align-items:center;">STUDLINE</p>
-<p  style="position:absolute;left:455px;top:492px;width:505px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-weight:400;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#FA4C41;text-align:center;align-items:center;transform:scaleX(0.844);transform-origin:center center;">медиацентр</p>
-<p  style="position:absolute;left:227px;top:648px;width:986px;height:139px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-weight:400;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-align:center;align-items:center;">Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.</p>
+<p  style="position:absolute;left:435px;top:260px;width:546px;height:170px;margin:0;display:flex;flex-direction:column;justify-content:center;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-weight:400;font-size:180px;line-height:0.92;letter-spacing:-4px;color:#FCFBF4;text-align:center;align-items:center;z-index:5;">STUDLINE</p>
+<p  style="position:absolute;left:455px;top:440px;width:505px;height:110px;margin:0;display:flex;flex-direction:column;justify-content:center;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-weight:400;font-size:120px;line-height:1;letter-spacing:-2.6px;color:#FA4C41;text-align:center;align-items:center;transform:scaleX(0.844);transform-origin:center center;z-index:5;">медиацентр</p>
+<p  style="position:absolute;left:227px;top:580px;width:986px;height:120px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;font-family:Actay,Onest,system-ui,sans-serif;font-weight:400;font-size:32px;line-height:1.3;letter-spacing:-0.64px;color:#FCFBF4;text-align:center;align-items:center;z-index:5;">Мы студенческий медиацентр, который освещает мероприятия внутри университета, даёт возможность студентам развиваться в интересующих их сферах и помогает отвлечься от серых будней.</p>
 <div id="after-hero">
 <div id="tasks" style="position:absolute;left:0;top:0px;width:1px;height:1px"></div>
 <div style="position:absolute;left:-4px;top:0px;width:1444px;height:268px;background:#FCFBF4"></div>
@@ -860,113 +885,113 @@
 <div style="position:absolute;left:1096px;top:1415px;width:495.156px;height:521.17px;display:flex;align-items:center;justify-content:center">
   <img alt="" src="assets/5ead9679-6329-402b-9784-3239c3918c68.svg" style="width:408.702px;height:330.94px;transform:scaleY(-1) rotate(121.32deg)">
 </div>
-<p  style="position:absolute;left:116px;top:890px;width:1043px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
-<p  style="position:absolute;left:116px;top:890px;width:1043px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#FA4C41;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
-<p  style="position:absolute;left:156px;top:1046px;width:693px;height:100px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;">Шесть способов рассказать историю. Выбирай тот, который ближе тебе</p>
-<button type="button" class="dir-card dir-card--mint dir-open" data-dir="photo" data-tone="mint" data-kicker="01 / ВИДЕТЬ" data-name="фото" data-icon="assets/svg/dir-photo.svg" data-lead="Снимай моменты университета так, чтобы хотелось пересмотреть." style="left:122px;top:1193px;width:383px;height:312px;background:#C0EAE8" aria-label="Открыть направление: фото">
+<p  style="position:absolute;left:40px;top:890px;width:1360px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
+<p  style="position:absolute;left:40px;top:890px;width:1360px;height:156px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:1.2;letter-spacing:-2.6px;color:#FA4C41;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.746);transform-origin:center center;">НАЙДИ СВОЕ НАПРАВЛЕНИЕ</p>
+<p  style="position:absolute;left:120px;top:1046px;width:1200px;height:100px;text-align:center;align-items:center;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;">Шесть способов рассказать историю. Выбирай тот, который ближе тебе</p>
+<button type="button" class="dir-card dir-card--mint dir-open" data-dir="photo" data-tone="mint" data-kicker="01 / ВИДЕТЬ" data-name="фото" data-icon="assets/svg/dir-photo.svg" data-lead="Снимай моменты университета так, чтобы хотелось пересмотреть." style="left:40px;top:1193px;width:432px;height:312px;background:#C0EAE8" aria-label="Открыть направление: фото">
   <span class="dir-kicker">01 / ВИДЕТЬ</span>
   <img class="dir-icon" src="assets/svg/dir-photo.svg" alt="" decoding="async">
   <span class="dir-name">фото</span>
 </button>
-<button type="button" class="dir-card dir-card--pink dir-open" data-dir="video" data-tone="pink" data-kicker="02 / СНИМАТЬ" data-name="видео" data-icon="assets/svg/dir-video.svg" data-lead="Делай ролики с мероприятий, интервью и промо, которые смотрят до конца." style="left:527px;top:1193px;width:385px;height:312px;background:#FFE4E9" aria-label="Открыть направление: видео">
+<button type="button" class="dir-card dir-card--pink dir-open" data-dir="video" data-tone="pink" data-kicker="02 / СНИМАТЬ" data-name="видео" data-icon="assets/svg/dir-video.svg" data-lead="Делай ролики с мероприятий, интервью и промо, которые смотрят до конца." style="left:496px;top:1193px;width:448px;height:312px;background:#FFE4E9" aria-label="Открыть направление: видео">
   <span class="dir-kicker">02 / СНИМАТЬ</span>
   <img class="dir-icon" src="assets/svg/dir-video.svg" alt="" decoding="async">
   <span class="dir-name">видео</span>
 </button>
-<button type="button" class="dir-card dir-card--mint dir-open" data-dir="design" data-tone="mint" data-kicker="03 / СОЗДАВАТЬ" data-name="дизайн" data-icon="assets/svg/dir-design.svg" data-lead="Собирай визуальный язык событий: афиши, обложки, айдентика." style="left:935px;top:1193px;width:383px;height:312px;background:#C0EAE8" aria-label="Открыть направление: дизайн">
+<button type="button" class="dir-card dir-card--mint dir-open" data-dir="design" data-tone="mint" data-kicker="03 / СОЗДАВАТЬ" data-name="дизайн" data-icon="assets/svg/dir-design.svg" data-lead="Собирай визуальный язык событий: афиши, обложки, айдентика." style="left:968px;top:1193px;width:432px;height:312px;background:#C0EAE8" aria-label="Открыть направление: дизайн">
   <span class="dir-kicker">03 / СОЗДАВАТЬ</span>
   <img class="dir-icon" src="assets/svg/dir-design.svg" alt="" decoding="async">
   <span class="dir-name">дизайн</span>
 </button>
-<button type="button" class="dir-card dir-card--pink dir-open" data-dir="motion" data-tone="pink" data-kicker="04 / ОЖИВЛЯТЬ" data-name="моушн-дизайн" data-icon="assets/doodle-smiley-mint.svg" data-lead="Оживляй статику: титры, переходы, motion для соцсетей и сцены." style="left:122px;top:1524px;width:383px;height:312px;background:#FFE4E9" aria-label="Открыть направление: моушн-дизайн">
+<button type="button" class="dir-card dir-card--pink dir-open" data-dir="motion" data-tone="pink" data-kicker="04 / ОЖИВЛЯТЬ" data-name="моушн-дизайн" data-icon="assets/doodle-smiley-mint.svg" data-lead="Оживляй статику: титры, переходы, motion для соцсетей и сцены." style="left:40px;top:1524px;width:432px;height:312px;background:#FFE4E9" aria-label="Открыть направление: моушн-дизайн">
   <span class="dir-kicker">04 / ОЖИВЛЯТЬ</span>
   <img class="dir-icon" src="assets/doodle-smiley-mint.svg" alt="" decoding="async">
   <span class="dir-name">моушн-дизайн</span>
 </button>
-<button type="button" class="dir-card dir-card--mint dir-open" data-dir="smm" data-tone="mint" data-kicker="05 / РАССКАЗЫВАТЬ" data-name="smm и копирайтинг" data-icon="assets/svg/dir-smm.svg" data-lead="Веди голос сообществ вуза: тексты, посты, серии и тон коммуникации." style="left:527px;top:1524px;width:385px;height:312px;background:#C0EAE8" aria-label="Открыть направление: smm и копирайтинг">
+<button type="button" class="dir-card dir-card--mint dir-open" data-dir="smm" data-tone="mint" data-kicker="05 / РАССКАЗЫВАТЬ" data-name="smm и копирайтинг" data-icon="assets/svg/dir-smm.svg" data-lead="Веди голос сообществ вуза: тексты, посты, серии и тон коммуникации." style="left:496px;top:1524px;width:448px;height:312px;background:#C0EAE8" aria-label="Открыть направление: smm и копирайтинг">
   <span class="dir-kicker">05 / РАССКАЗЫВАТЬ</span>
   <img class="dir-icon" src="assets/svg/dir-smm.svg" alt="" decoding="async">
   <span class="dir-name">smm и<br>копирайтинг</span>
 </button>
-<button type="button" class="dir-card dir-card--pink dir-open" data-dir="podcasts" data-tone="pink" data-kicker="06 / ГОВОРИТЬ" data-name="подкасты и репортёрство" data-icon="assets/doodle-star-mint.svg" data-lead="Говори в эфир: подкасты, репортажи и истории от первого лица." style="left:935px;top:1524px;width:383px;height:312px;background:#FFE4E9" aria-label="Открыть направление: подкасты и репортёрство">
+<button type="button" class="dir-card dir-card--pink dir-open" data-dir="podcasts" data-tone="pink" data-kicker="06 / ГОВОРИТЬ" data-name="подкасты и репортёрство" data-icon="assets/doodle-star-mint.svg" data-lead="Говори в эфир: подкасты, репортажи и истории от первого лица." style="left:968px;top:1524px;width:432px;height:312px;background:#FFE4E9" aria-label="Открыть направление: подкасты и репортёрство">
   <span class="dir-kicker">06 / ГОВОРИТЬ</span>
   <img class="dir-icon" src="assets/doodle-star-mint.svg" alt="" decoding="async">
   <span class="dir-name">подкасты и<br>репортёрство</span>
 </button>
 <div id="reports" style="position:absolute;left:0;top:1962px;width:1440px;height:1213px;background:#2F2D24"></div>
-<div style="position:absolute;left:1115.57px;top:2015.51px;width:271.464px;height:355.265px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:1228.54px;top:1948.0px;width:271.464px;height:355.265px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:236.732px;height:331.425px;transform:rotate(6.26deg);box-sizing:border-box;border:6.041px solid #FA4C41">
     <img alt="" src="assets/d8f72083-a750-42d3-ad95-51b3c4a0ebe8.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   </div>
 </div>
-<div style="position:absolute;left:15px;top:2055px;width:281.67px;height:393.446px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:-60.00px;top:2000.38px;width:281.67px;height:393.446px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:247.689px;height:371.727px;transform:rotate(-5.42deg);box-sizing:border-box;border:5.909px solid #FA4C41">
     <img alt="" src="assets/914fc9b6-92b2-433b-b258-ca3046bfb35e.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   </div>
 </div>
-<div style="position:absolute;left:58px;top:2398px;width:311.623px;height:242.49px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:-60.00px;top:2402.23px;width:311.623px;height:242.49px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:297.098px;height:222.708px;transform:rotate(3.92deg);box-sizing:border-box;border:6.966px solid #FA4C41">
     <img alt="" src="assets/f46fc17d-5670-48ab-aaba-5c8cd104d007.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   </div>
 </div>
-<div style="position:absolute;left:53.63px;top:2644.55px;width:236.883px;height:329.26px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:-60.00px;top:2712.57px;width:236.883px;height:329.26px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:206.534px;height:309.922px;transform:rotate(-5.82deg);box-sizing:border-box;border:11px solid #C0EAE8">
     <img alt="" src="assets/199b9288-05aa-4c12-8dcd-d497125f51d8.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   </div>
 </div>
-<div style="position:absolute;left:239.84px;top:2692.66px;width:366.985px;height:244.705px;box-sizing:border-box;border:11px solid #C0EAE8">
+<div style="position:absolute;left:116.66px;top:2761.96px;width:366.985px;height:244.705px;box-sizing:border-box;border:11px solid #C0EAE8">
   <img alt="" src="assets/9902f028-8f19-404c-96b8-854493449c9f.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
-<div style="position:absolute;left:555px;top:2809px;width:347.683px;height:231.834px;box-sizing:border-box;border:11px solid #C0EAE8">
+<div style="position:absolute;left:558.68px;top:2902.48px;width:347.683px;height:231.834px;box-sizing:border-box;border:11px solid #C0EAE8">
   <img alt="" src="assets/6304ecf9-f68f-4abb-92a9-86d78a89fc73.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
-<div style="position:absolute;left:1061px;top:2209px;width:334px;height:251px;box-sizing:border-box;border:11px solid #C0EAE8">
+<div style="position:absolute;left:1166.00px;top:2172.59px;width:334.0px;height:251.0px;box-sizing:border-box;border:11px solid #C0EAE8">
   <img alt="" src="assets/5d48e9d3-7a94-43ee-b043-eae1f250420d.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
-<div style="position:absolute;left:870.14px;top:2586.56px;width:223.577px;height:312.934px;box-sizing:border-box;border:11px solid #C0EAE8">
+<div style="position:absolute;left:978.89px;top:2640.03px;width:223.577px;height:312.934px;box-sizing:border-box;border:11px solid #C0EAE8">
   <img alt="" src="assets/da18bb29-c4f5-4a50-ad4c-7f33cac854cb.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
-<div style="position:absolute;left:1233.07px;top:2397.57px;width:206.929px;height:310.333px;box-sizing:border-box;border:11px solid #C0EAE8">
+<div style="position:absolute;left:1293.07px;top:2409.17px;width:206.929px;height:310.333px;box-sizing:border-box;border:11px solid #C0EAE8">
   <img alt="" src="assets/192ceda0-c57c-49a2-91d0-36d803513e8b.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
-<div style="position:absolute;left:1115.52px;top:2680.56px;width:235.53px;height:314.04px;box-sizing:border-box;border:11px solid #C0EAE8">
+<div style="position:absolute;left:1264.47px;top:2754.83px;width:235.53px;height:314.04px;box-sizing:border-box;border:11px solid #C0EAE8">
   <img alt="" src="assets/ea68d810-8fae-48e6-9109-957354872b1f.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
-<div style="position:absolute;left:297px;top:1982px;width:380.6px;height:281.967px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:173.39px;top:1912.0px;width:380.6px;height:281.967px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:366.514px;height:261.857px;transform:rotate(-3.21deg);box-sizing:border-box;border:6.238px solid #FA4C41">
     <img alt="" src="assets/f36d5db3-b43a-4206-a07a-9c3dc0678bc0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   </div>
 </div>
-<div style="position:absolute;left:682.76px;top:2069.17px;width:378.548px;height:272.641px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:763.52px;top:1974.93px;width:378.548px;height:272.641px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:361.835px;height:247.489px;transform:rotate(4.09deg);box-sizing:border-box;border:6.966px solid #FA4C41">
     <img alt="" src="assets/c5969349-c670-4cf4-8c59-d27d144ca0d0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   </div>
 </div>
-<div style="position:absolute;left:222px;top:2134px;width:168.417px;height:235.728px;box-sizing:border-box;border:11px solid #C0EAE8">
+<div style="position:absolute;left:50.20px;top:2079.41px;width:168.417px;height:235.728px;box-sizing:border-box;border:11px solid #C0EAE8">
   <img alt="" src="assets/dd80d74e-a464-4976-8360-6c62288f9650.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
 <img alt="" src="assets/d6686e5c-68c0-4728-b1e8-77476843d2e9.svg" style="position:absolute;left:729px;top:1970px;width:51.21px;height:75.85px">
-<img alt="" src="assets/51b3a0da-c4e6-4d71-a774-5fbecd1ce887.svg" style="position:absolute;left:282px;top:2973px;width:86.99px;height:82.18px">
-<img alt="" src="assets/a4139fdd-2af9-402d-80fc-d57ceb659826.svg" style="position:absolute;left:1059px;top:2499px;width:121.87px;height:107.21px">
+<img alt="" src="assets/51b3a0da-c4e6-4d71-a774-5fbecd1ce887.svg" style="position:absolute;left:218.88px;top:2973.0px;width:86.99px;height:82.18px">
+<img alt="" src="assets/a4139fdd-2af9-402d-80fc-d57ceb659826.svg" style="position:absolute;left:1122.99px;top:2499.0px;width:121.87px;height:107.21px">
 <div style="position:absolute;left:54.27px;top:1907.54px;width:68.47px;height:98.89px;display:flex;align-items:center;justify-content:center">
   <img alt="" src="assets/08948fcb-2014-4e34-9a99-48320ee1087a.svg" style="width:27px;height:97.3px;transform:rotate(-27.18deg)">
 </div>
 <div style="position:absolute;left:1101.65px;top:1995px;width:64.3px;height:99.86px;display:flex;align-items:center;justify-content:center">
   <img alt="" src="assets/e52d725f-8d47-4fc2-87f0-b5f7e08668f6.svg" style="width:27px;height:97.3px;transform:rotate(24.05deg)">
 </div>
-<div style="position:absolute;left:906.34px;top:2762px;width:152.37px;height:129.94px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:948.34px;top:2762.0px;width:152.37px;height:129.94px;display:flex;align-items:center;justify-content:center">
   <img alt="" src="assets/a595cf42-a3c4-49cf-b591-5794afd902dc.svg" style="width:131.92px;height:76.38px;transform:rotate(28.41deg)">
 </div>
 <div style="position:absolute;left:0;top:2155px;width:1432px;height:818px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>
 <div style="position:absolute;left:306px;top:2490px;width:826px;height:609px;background:radial-gradient(50% 50% at 50% 50%, #2F2D24 0%, rgba(47,45,36,0) 100%)"></div>
-<div style="position:absolute;left:220px;top:2283px;width:1000px;height:300px;background:radial-gradient(48% 58% at 50% 48%, rgba(47,45,36,0.97) 0%, rgba(47,45,36,0.88) 38%, rgba(47,45,36,0.35) 68%, rgba(47,45,36,0) 100%);pointer-events:none;z-index:1"></div>
-<div style="position:absolute;left:288px;top:2562px;width:856px;height:192px;background:#FCFBF4;border-radius:35px;box-shadow:0 4px 8.1px rgba(0,0,0,0.25);z-index:2"></div>
-<p  style="position:absolute;left:310px;top:2578px;width:812px;height:58px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#2F2D24;text-align:center;align-items:center;z-index:3;">Мы поймали тебя! В нашей группе в вк ты можешь найти себя на фотографиях, видео и репортажках с прошедших мероприятий.</p>
-<p  style="position:absolute;left:369px;top:2667px;width:694px;height:58px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-style:italic;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FA4C41;text-align:center;align-items:center;z-index:3;">Мы освещаем не только Перловку, ДДН, Студвесну,<br>но и самые маленькие мероприятия.</p>
-<p  style="position:absolute;left:360px;top:2376px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.821);transform-origin:center center;z-index:3;">МЫ ТАМ, ГДЕ ПРОИСХОДИТ</p>
-<p  style="position:absolute;left:360px;top:2472px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#FCFBF4;text-align:center;align-items:center;white-space:nowrap;z-index:3;">ГЛАВНОЕ</p>
+<div style="position:absolute;left:220px;top:2283px;width:1000px;height:300px;background:radial-gradient(48% 58% at 50% 48%, rgba(47,45,36,0.98) 0%, rgba(47,45,36,0.92) 42%, rgba(47,45,36,0.4) 70%, rgba(47,45,36,0) 100%);pointer-events:none;z-index:4"></div>
+<div style="position:absolute;left:288px;top:2562px;width:856px;height:192px;background:#FCFBF4;border-radius:35px;box-shadow:0 4px 8.1px rgba(0,0,0,0.25);z-index:4"></div>
+<p  style="position:absolute;left:310px;top:2578px;width:812px;height:58px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#2F2D24;text-align:center;align-items:center;z-index:6;">Мы поймали тебя! В нашей группе в вк ты можешь найти себя на фотографиях, видео и репортажках с прошедших мероприятий.</p>
+<p  style="position:absolute;left:369px;top:2667px;width:694px;height:58px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-style:italic;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FA4C41;text-align:center;align-items:center;z-index:6;">Мы освещаем не только Перловку, ДДН, Студвесну,<br>но и самые маленькие мероприятия.</p>
+<p  style="position:absolute;left:360px;top:2376px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.821);transform-origin:center center;z-index:6;">МЫ ТАМ, ГДЕ ПРОИСХОДИТ</p>
+<p  style="position:absolute;left:360px;top:2460px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#FCFBF4;text-align:center;align-items:center;white-space:nowrap;z-index:6;">ГЛАВНОЕ</p>
 <p  style="position:absolute;left:1128px;top:1970px;width:210px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;">репортажи</p>
-<button type="button" style="position:absolute;left:578px;top:2789px;width:275px;height:80px;background:#FA4C41;border:0;border-radius:23px;padding:0;cursor:default;z-index:3">
+<button type="button" style="position:absolute;left:578px;top:2789px;width:275px;height:80px;background:#FA4C41;border:0;border-radius:23px;padding:0;cursor:default;z-index:6">
   <span style="position:absolute;left:54px;top:21px;width:166px;height:38px;display:flex;align-items:flex-end;justify-content:center;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4">Найти нас</span>
 </button>
 <p  style="position:absolute;left:1103px;top:3175px;width:237px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;">достижения</p>
@@ -1050,10 +1075,11 @@
 <img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:529px;top:5042px;width:267.35px;height:228.69px">
 <img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:1182px;top:5793px;width:267.35px;height:228.69px">
 <div data-band="connect" style="position:absolute;left:0;top:5002px;width:1440px;height:1113px;background:rgba(47,45,36,0.6)"></div>
-<p  style="position:absolute;left:96px;top:5060px;width:504px;height:392px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:0.75;letter-spacing:-2.6px;color:#FCFBF4;">Твой<br><br>начинается здесь</p>
-<p  style="position:absolute;left:102px;top:5168px;width:362px;height:101px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:134.457px;line-height:0.75;letter-spacing:-2.689px;color:#FA4C41;">CONNECT</p>
-<p  style="position:absolute;left:105px;top:5518px;width:809px;height:114px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#F2F0F1;">Мечтал попробовать себя в репортерстве или просто хорошо пишешь тексты? Стань частичкой нашей тёплой команды медийщиков)</p>
-<button type="button" style="position:absolute;left:102px;top:5684px;width:275.647px;height:71px;background:#FA4C41;border:0;border-radius:27.565px;padding:0;cursor:default">
+<p  style="position:absolute;left:96px;top:5185px;width:520px;height:95px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:108px;line-height:1;letter-spacing:-2.2px;color:#FCFBF4;z-index:4;">Твой</p>
+<p  style="position:absolute;left:96px;top:5300px;width:480px;height:105px;margin:0;display:flex;flex-direction:column;justify-content:center;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:120px;line-height:1;letter-spacing:-2.4px;color:#FA4C41;z-index:4;">CONNECT</p>
+<p  style="position:absolute;left:96px;top:5425px;width:620px;height:110px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:92px;line-height:1.05;letter-spacing:-1.8px;color:#FCFBF4;z-index:4;">начинается<br>здесь</p>
+<p  style="position:absolute;left:105px;top:5610px;width:809px;height:100px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;font-family:Actay,Onest,system-ui,sans-serif;font-size:30px;line-height:1.35;letter-spacing:-0.6px;color:#F2F0F1;z-index:4;text-shadow:0 1px 8px rgba(0,0,0,0.55);">Мечтал попробовать себя в репортерстве или просто хорошо пишешь тексты? Стань частичкой нашей тёплой команды медийщиков)</p>
+<button type="button" style="position:absolute;left:102px;top:5750px;width:275.647px;height:71px;background:#FA4C41;border:0;border-radius:27.565px;padding:0;cursor:default;z-index:4">
   <span style="position:absolute;left:29.24px;top:20.05px;width:217px;height:32px;display:flex;align-items:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:26.729px;line-height:1.2;letter-spacing:-0.535px;color:#FFFFFF">узнать о наборе</span>
 </button>
 <p  style="position:absolute;left:1177px;top:5053px;width:156px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-transform:uppercase;z-index:2;opacity:0.85;">connect</p>
