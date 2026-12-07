@@ -18,10 +18,13 @@ Two complete site trees are kept recoverable. Neither is force-pushed away.
 
 ## Hosting after swap
 
-| Host | Serves | Git ref |
+| Host / path | Serves | Git ref |
 | --- | --- | --- |
-| GitHub Pages (`https://firstofficer1.github.io/Studline-Land/`) | Canvas 1440 version | `main` (source: `/` from `main`) |
-| Cursor public app (`https://studline.apps.grok.bot`) | Responsive version | published from `version/responsive-main` |
+| GitHub Pages root (`https://firstofficer1.github.io/Studline-Land/`) | Canvas 1440 version | `main` `/` |
+| Cursor public app (`https://studline.apps.grok.bot`) | Canvas 1440 version (same lineage; fonts from former main) | `main` `/` |
+| GitHub Pages subpath (`…/versions/responsive/`) | Former Pages responsive rebuild | `main` `versions/responsive/` + branch `version/responsive-main` |
+
+Both full trees also remain on branches `version/canvas-1440` and `version/responsive-main` (and the `backup/*` tags).
 
 ## Restore
 
