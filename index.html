@@ -278,6 +278,37 @@
     opacity: 0.95;
     pointer-events: none;
   }
+
+  html.canvas-snap {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+  }
+  #after-hero .section-shell {
+    position: absolute;
+    left: 0;
+    width: 1440px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #after-hero .section-shell > .section-inner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    transform-origin: top center;
+    pointer-events: auto;
+  }
+  #after-hero .section-shell > .section-inner > * {
+    pointer-events: auto;
+  }
+  #stage .snap-point {
+    position: absolute;
+    left: 0;
+    width: 1440px;
+    pointer-events: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
   button, a { font: inherit; }
   @media (max-width: 900px) {
     html { scroll-padding-top: 56px; }
@@ -436,7 +467,7 @@
   <img class="dir-icon" src="assets/doodle-star-mint.svg" alt="" decoding="async">
   <span class="dir-name">подкасты и<br>репортёрство</span>
 </button>
-<div id="reports" style="position:absolute;left:0;top:1962px;width:1440px;height:1153px;background:#2F2D24"></div>
+<div id="reports" style="position:absolute;left:0;top:1962px;width:1440px;height:1213px;background:#2F2D24"></div>
 <div style="position:absolute;left:1115.57px;top:2015.51px;width:271.464px;height:355.265px;display:flex;align-items:center;justify-content:center">
   <div style="position:relative;flex:none;width:236.732px;height:331.425px;transform:rotate(6.26deg);box-sizing:border-box;border:6.041px solid #FA4C41">
     <img alt="" src="assets/d8f72083-a750-42d3-ad95-51b3c4a0ebe8.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
@@ -508,9 +539,9 @@
 <p  style="position:absolute;left:369px;top:2667px;width:694px;height:58px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-style:italic;font-size:24px;line-height:1.2;letter-spacing:-0.48px;color:#FA4C41;text-align:center;align-items:center;z-index:3;">Мы освещаем не только Перловку, ДДН, Студвесну,<br>но и самые маленькие мероприятия.</p>
 <p  style="position:absolute;left:360px;top:2376px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#D40436;text-align:center;align-items:center;white-space:nowrap;transform:scaleX(0.821);transform-origin:center center;z-index:3;">МЫ ТАМ, ГДЕ ПРОИСХОДИТ</p>
 <p  style="position:absolute;left:360px;top:2461px;width:712px;height:84px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:84.251px;line-height:1;letter-spacing:-1.685px;color:#FCFBF4;text-align:center;align-items:center;white-space:nowrap;z-index:3;">ГЛАВНОЕ</p>
-<p  style="position:absolute;left:1128px;top:1932px;width:210px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;">репортажи</p>
+<p  style="position:absolute;left:1128px;top:1970px;width:210px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;">репортажи</p>
 <button type="button" style="position:absolute;left:578px;top:2789px;width:275px;height:80px;background:#FA4C41;border:0;border-radius:23px;padding:0;cursor:default;z-index:3">
-  <span style="position:absolute;left:54px;top:-836px;width:166px;height:38px;display:flex;align-items:flex-end;justify-content:center;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4">Найти нас</span>
+  <span style="position:absolute;left:54px;top:21px;width:166px;height:38px;display:flex;align-items:flex-end;justify-content:center;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4">Найти нас</span>
 </button>
 <p  style="position:absolute;left:1103px;top:3175px;width:237px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;">достижения</p>
 <div style="position:absolute;left:102px;top:3258px;width:608px;height:238.959px;background:#FA4C41;border-radius:20px"></div>
@@ -522,24 +553,24 @@
 <img alt="" src="assets/a9427956-3cf9-415b-8a93-0b58d1b9a2c2.svg" style="position:absolute;left:1243.3px;top:3352.5px;width:43.5px;height:73.0px">
 <p  style="position:absolute;left:1114px;top:3441.74px;width:211px;height:26px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;">подписчиков</p>
 <div style="position:absolute;left:729px;top:3258px;width:346px;height:238.959px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/a8d16b83-0eaa-4f09-84e6-ba591a4189d2.jpg" style="position:absolute;left:-9px;top:-857.26px;width:364px;height:238px;object-fit:cover;border-radius:20px">
+  <img alt="" src="assets/a8d16b83-0eaa-4f09-84e6-ba591a4189d2.jpg" style="position:absolute;left:-9px;top:-0.26px;width:364px;height:238px;object-fit:cover;border-radius:20px">
 </div>
 <div style="position:absolute;left:832px;top:3517.53px;width:506px;height:384.881px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/39871674-585f-49ae-ba1f-60e53301c1c1.jpg" style="position:absolute;left:-69px;top:-864.79px;width:625px;height:411px;object-fit:cover;border-radius:22px">
+  <img alt="" src="assets/39871674-585f-49ae-ba1f-60e53301c1c1.jpg" style="position:absolute;left:-69px;top:-7.79px;width:625px;height:411px;object-fit:cover;border-radius:22px">
 </div>
 <div style="position:absolute;left:102px;top:3517.53px;width:224px;height:186.075px;background:#C0EAE8;border-radius:20px"></div>
 <div style="position:absolute;left:345px;top:3716.33px;width:223px;height:186.075px;background:#C0EAE8;border-radius:20px"></div>
 <div style="position:absolute;left:587px;top:3517.53px;width:224px;height:186.075px;background:#C0EAE8;border-radius:20px"></div>
 <div style="position:absolute;left:345px;top:3517.53px;width:223px;height:186.075px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/72fa1845-08e4-4b5d-b11c-a2b2a9c21f2a.jpg" style="position:absolute;left:-39px;top:-856.79px;width:280px;height:186px;object-fit:cover">
-  <img alt="" src="assets/a34d8d40-9154-4c03-b754-33dde41aceed.jpg" style="position:absolute;left:-10px;top:-859.79px;width:259px;height:189px;object-fit:cover">
+  <img alt="" src="assets/72fa1845-08e4-4b5d-b11c-a2b2a9c21f2a.jpg" style="position:absolute;left:-39px;top:0.21px;width:280px;height:186px;object-fit:cover">
+  <img alt="" src="assets/a34d8d40-9154-4c03-b754-33dde41aceed.jpg" style="position:absolute;left:-10px;top:-2.79px;width:259px;height:189px;object-fit:cover">
 </div>
 <div style="position:absolute;left:102px;top:3716.33px;width:224px;height:186.075px;border-radius:20px;overflow:hidden;background:#D9D9D9">
-  <img alt="" src="assets/f82fb63e-2ee4-476e-b4d8-5e107298769f.jpg" style="position:absolute;left:-59px;top:-869.59px;width:326px;height:239px;object-fit:cover">
-  <img alt="" src="assets/7af01c96-f755-4f21-95bb-327f81c77fae.jpg" style="position:absolute;left:-37px;top:-931.59px;width:295px;height:328px;object-fit:cover">
+  <img alt="" src="assets/f82fb63e-2ee4-476e-b4d8-5e107298769f.jpg" style="position:absolute;left:-59px;top:-12.59px;width:326px;height:239px;object-fit:cover">
+  <img alt="" src="assets/7af01c96-f755-4f21-95bb-327f81c77fae.jpg" style="position:absolute;left:-37px;top:-74.59px;width:295px;height:328px;object-fit:cover">
 </div>
 <div style="position:absolute;left:587px;top:3716.33px;width:224px;height:186.075px;border-radius:20px;overflow:hidden;background:#FA4C41">
-  <img alt="" src="assets/413387b6-f040-4029-8d04-bfbe3ab2a80a.jpg" style="position:absolute;left:-33px;top:-863.59px;width:288px;height:193px;object-fit:cover">
+  <img alt="" src="assets/413387b6-f040-4029-8d04-bfbe3ab2a80a.jpg" style="position:absolute;left:-33px;top:-6.59px;width:288px;height:193px;object-fit:cover">
 </div>
 <img alt="" src="assets/1b34a313-96d6-4229-9b96-e366e4d0a06b.svg" style="position:absolute;left:122.0px;top:3576.5px;width:34.3px;height:71.6px">
 <img alt="" src="assets/8afd1192-a480-4068-84fa-6476efb0f84b.svg" style="position:absolute;left:163.9px;top:3576.5px;width:34.1px;height:71.6px">
@@ -555,31 +586,31 @@
 <p  style="position:absolute;left:102px;top:3931.74px;width:466px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Истории, которые заметили</p>
 <p  style="position:absolute;left:361px;top:3838.74px;width:191px;height:37.21px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:22px;line-height:1.2;letter-spacing:-0.44px;color:#171717;">видеоработ</p>
 <img alt="" src="assets/1d439b7d-1fed-4d6b-927e-fedc0bf551a7.svg" style="position:absolute;left:1171px;top:3824px;width:267.35px;height:228.69px">
-<div style="position:absolute;left:0;top:5002.74px;width:1440px;height:1112px;background:#2F2D24"></div>
+<div data-band="connect" style="position:absolute;left:0;top:5002.74px;width:1440px;height:1112px;background:#2F2D24"></div>
 <div id="team" style="position:absolute;left:0;top:3998px;width:1px;height:1px"></div>
 <img alt="" src="assets/0b17d62d-52c9-4298-bc5b-66c1262e8c07.svg" style="position:absolute;left:-86px;top:3998px;width:267.35px;height:228.69px">
 <p  style="position:absolute;left:98px;top:4000px;width:160px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FA4C41;text-transform:uppercase;z-index:2;">команда</p>
-<p  style="position:absolute;left:300px;top:4053px;width:840px;height:180px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:108px;line-height:0.9;letter-spacing:-2.16px;color:#D40436;text-align:center;">НАШИ<br>ЗВЕЗДОЧКИ</p>
-<img alt="" src="assets/05dbdc66-e71f-44a7-bfe0-3a978e217efa.svg" style="position:absolute;left:16px;top:4194.5px;width:357.5px;height:585.5px">
+<p  style="position:absolute;left:300px;top:4053px;width:840px;height:200px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:108px;line-height:0.9;letter-spacing:-2.16px;color:#D40436;text-align:center;z-index:3;overflow:visible;">НАШИ<br>ЗВЕЗДОЧКИ</p>
+<img alt="" src="assets/05dbdc66-e71f-44a7-bfe0-3a978e217efa.svg" style="position:absolute;left:16px;top:4194.5px;width:357.5px;height:585.5px;z-index:0;pointer-events:none">
 <div style="position:absolute;left:663px;top:4274px;width:673.788px;height:658.271px;display:flex;align-items:center;justify-content:center">
   <img alt="" src="assets/c48db56e-e37d-4a76-9b8f-dacb1218f858.svg" style="width:357.5px;height:585.5px;transform:rotate(132.24deg)">
 </div>
-<p  style="position:absolute;left:367px;top:4243px;width:770px;height:100px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;font-family:Actay,Onest,system-ui,sans-serif;font-size:28px;line-height:1.25;letter-spacing:-0.56px;color:#2F2D24;text-align:center;align-items:center;z-index:2;">Это ребята, которые делают Studline.<br>Наши руководители и кураторы, которые всегда помогут и ответят на любые вопросы.</p>
-<div  style="position:absolute;left:66px;top:4373px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/b6020ee6-fd8d-4173-a037-448d10d60bc4.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:332px;top:4373px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/073716e0-68ec-48ce-a70b-fb5bf864905c.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:598px;top:4373px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/82cf660a-2617-403a-b895-712848f8650e.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:864px;top:4373px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/d5fc6d29-e24d-4a15-8d8b-0d274f6d82d3.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<div  style="position:absolute;left:1130px;top:4373px;width:242px;height:322px;overflow:hidden;"><img alt="" src="assets/7227564d-96f1-4e47-9ef4-ee9721a8e9d1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
-<p  style="position:absolute;left:66px;top:4703px;width:238px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Инга Егорова</p>
-<p  style="position:absolute;left:332px;top:4703px;width:277px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Айсылу<br>Ильясова</p>
-<p  style="position:absolute;left:600px;top:4704px;width:232px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Кристина<br>Михайловна</p>
-<p  style="position:absolute;left:864px;top:4703px;width:245px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Дарья<br>Емельянова</p>
-<p  style="position:absolute;left:1135px;top:4704px;width:223px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Ксения Рижак</p>
-<p  style="position:absolute;left:66px;top:4765px;width:238px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Основатель медиацентра Studline</p>
-<p  style="position:absolute;left:332px;top:4787px;width:277px;height:96px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Руководитель медиацентра<br>и куратор направления «Видео»</p>
-<p  style="position:absolute;left:598px;top:4787px;width:232px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «SMM»</p>
-<p  style="position:absolute;left:864px;top:4786px;width:226px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Фото»</p>
-<p  style="position:absolute;left:1130px;top:4661px;width:259px;height:152px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Дизайн»</p>
+<p  style="position:absolute;left:367px;top:4288px;width:770px;height:110px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;font-family:Actay,Onest,system-ui,sans-serif;font-size:28px;line-height:1.25;letter-spacing:-0.56px;color:#2F2D24;text-align:center;align-items:center;z-index:4;overflow:visible;">Это ребята, которые делают Studline.<br>Наши руководители и кураторы, которые всегда помогут и ответят на любые вопросы.</p>
+<div  style="position:absolute;left:66px;top:4425px;width:242px;height:322px;overflow:hidden;z-index:2;"><img alt="" src="assets/b6020ee6-fd8d-4173-a037-448d10d60bc4.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
+<div  style="position:absolute;left:332px;top:4425px;width:242px;height:322px;overflow:hidden;z-index:2;"><img alt="" src="assets/073716e0-68ec-48ce-a70b-fb5bf864905c.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
+<div  style="position:absolute;left:598px;top:4425px;width:242px;height:322px;overflow:hidden;z-index:2;"><img alt="" src="assets/82cf660a-2617-403a-b895-712848f8650e.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
+<div  style="position:absolute;left:864px;top:4425px;width:242px;height:322px;overflow:hidden;z-index:2;"><img alt="" src="assets/d5fc6d29-e24d-4a15-8d8b-0d274f6d82d3.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
+<div  style="position:absolute;left:1130px;top:4425px;width:242px;height:322px;overflow:hidden;z-index:2;"><img alt="" src="assets/7227564d-96f1-4e47-9ef4-ee9721a8e9d1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>
+<p  style="position:absolute;left:66px;top:4755px;width:238px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Инга Егорова</p>
+<p  style="position:absolute;left:332px;top:4755px;width:277px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Айсылу<br>Ильясова</p>
+<p  style="position:absolute;left:600px;top:4756px;width:232px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Кристина<br>Михайловна</p>
+<p  style="position:absolute;left:864px;top:4755px;width:245px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Дарья<br>Емельянова</p>
+<p  style="position:absolute;left:1135px;top:4756px;width:223px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#2F2D24;">Ксения Рижак</p>
+<p  style="position:absolute;left:66px;top:4817px;width:238px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Основатель медиацентра Studline</p>
+<p  style="position:absolute;left:332px;top:4839px;width:277px;height:96px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Руководитель медиацентра<br>и куратор направления «Видео»</p>
+<p  style="position:absolute;left:598px;top:4839px;width:232px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «SMM»</p>
+<p  style="position:absolute;left:864px;top:4838px;width:226px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Фото»</p>
+<p  style="position:absolute;left:1130px;top:4839px;width:259px;height:48px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-0.4px;color:#2F2D24;">Куратор направления «Дизайн»</p>
 <div id="connect" style="position:absolute;left:0;top:5002px;width:1px;height:1px"></div>
 <div  style="position:absolute;left:-12px;top:5002px;width:698px;height:433px;overflow:hidden;"><img alt="" src="assets/e3a926a1-3664-49a5-9c4f-39c1184eade4.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;"></div>
 <div  style="position:absolute;left:686px;top:5004px;width:754px;height:503px;overflow:hidden;"><img alt="" src="assets/676270e4-131e-4149-b28a-fc1f68e043f0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"></div>
@@ -592,15 +623,15 @@
 <img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:-16px;top:5795px;width:267.35px;height:228.69px">
 <img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:529px;top:5042px;width:267.35px;height:228.69px">
 <img alt="" src="assets/a136a8e7-e467-4738-9957-83457917b104.svg" style="position:absolute;left:1182px;top:5793px;width:267.35px;height:228.69px">
-<div style="position:absolute;left:0;top:5002px;width:1440px;height:1113px;background:rgba(47,45,36,0.6)"></div>
+<div data-band="connect" style="position:absolute;left:0;top:5002px;width:1440px;height:1113px;background:rgba(47,45,36,0.6)"></div>
 <p  style="position:absolute;left:96px;top:5060px;width:504px;height:392px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:130px;line-height:0.75;letter-spacing:-2.6px;color:#FCFBF4;">Твой<br><br>начинается здесь</p>
 <p  style="position:absolute;left:102px;top:5168px;width:362px;height:101px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-size:134.457px;line-height:0.75;letter-spacing:-2.689px;color:#FA4C41;">CONNECT</p>
 <p  style="position:absolute;left:105px;top:5518px;width:809px;height:114px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#F2F0F1;">Мечтал попробовать себя в репортерстве или просто хорошо пишешь тексты? Стань частичкой нашей тёплой команды медийщиков)</p>
 <button type="button" style="position:absolute;left:102px;top:5684px;width:275.647px;height:71px;background:#FA4C41;border:0;border-radius:27.565px;padding:0;cursor:default">
-  <span style="position:absolute;left:29.24px;top:-836.95px;width:217px;height:32px;display:flex;align-items:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:26.729px;line-height:1.2;letter-spacing:-0.535px;color:#FFFFFF">узнать о наборе</span>
+  <span style="position:absolute;left:29.24px;top:20.05px;width:217px;height:32px;display:flex;align-items:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:26.729px;line-height:1.2;letter-spacing:-0.535px;color:#FFFFFF">узнать о наборе</span>
 </button>
 <p  style="position:absolute;left:1177px;top:5053px;width:156px;height:38px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#FCFBF4;text-transform:uppercase;">connect</p>
-<div style="position:absolute;left:0;top:5945px;width:1440px;height:427px;background:#C0EAE8"></div>
+<div data-band="contacts" style="position:absolute;left:0;top:5945px;width:1440px;height:427px;background:#C0EAE8"></div>
 <h2 id="contacts" style="position:absolute;left:96px;top:5988px;width:max-content;height:auto;margin:0;padding:0;border:0;font-family:'Bebas Neue Pro',Oswald,sans-serif;font-weight:500;font-size:134.457px;line-height:1.2;letter-spacing:-0.02em;color:#D40436;white-space:nowrap;transform:none;overflow:visible;z-index:5;">НА<br>СВЯЗИ</h2>
 <p  style="position:absolute;left:560px;top:6114px;width:628px;height:76px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;font-family:Actay,Onest,system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-0.64px;color:#201F19;z-index:5;">Есть идея проекта или хочешь присоединиться к команде? Давай создавать истории вместе.</p>
 <img alt="" src="assets/975f737c-bfcf-4c2f-8e4c-560392cce64a.svg" style="position:absolute;left:-31px;top:6310px;width:267.35px;height:228.69px;z-index:1;pointer-events:none">
@@ -652,30 +683,214 @@
   function clearHashIfTop() {
     if ((window.scrollY || window.pageYOffset || 0) < 2) clearHash();
   }
+  // Major after-hero sections (design px relative to #after-hero).
+  // Each band fills exactly one viewport below the sticky nav.
+  // Content lives in .section-inner; tall bands scale the inner to fit.
+  var SECTIONS = [
+    { id: 'tasks', start: 0, end: 793, bg: null },
+    { id: 'directions', start: 793, end: 1962, bg: '#directions' },
+    { id: 'reports', start: 1962, end: 3175, bg: '#reports' },
+    { id: 'achievements', start: 3175, end: 3998, bg: null },
+    { id: 'team', start: 3998, end: 5002, bg: null },
+    { id: 'connect', start: 5002, end: 5945, bg: null },
+    { id: 'contacts', start: 5945, end: AFTER_H, bg: null }
+  ];
+  var afterHero = document.getElementById('after-hero');
+  var sectionExtras = SECTIONS.map(function () { return 0; });
+  var sectionScales = SECTIONS.map(function () { return 1; });
+  var sectionTargets = SECTIONS.map(function () { return 0; });
+  var sectionOffsets = SECTIONS.map(function () { return 0; });
+  var sectionsWrapped = false;
+
+  function sectionIndexForTop(baseTop) {
+    var si = 0;
+    for (var i = 0; i < SECTIONS.length; i++) {
+      if (baseTop >= SECTIONS[i].start - 0.01) si = i;
+    }
+    return si;
+  }
+
+  function parsePxProp(style, prop) {
+    var re = new RegExp('(?:^|;\\s*)' + prop + ':(-?\\d+(?:\\.\\d+)?)px');
+    var m = re.exec(style);
+    return m ? parseFloat(m[1]) : null;
+  }
+
+  function ensureSnapPoints() {
+    if (!afterHero) return;
+    SECTIONS.forEach(function (sec) {
+      var el = document.getElementById('snap-' + sec.id);
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'snap-point';
+        el.id = 'snap-' + sec.id;
+        el.setAttribute('aria-hidden', 'true');
+        afterHero.appendChild(el);
+      }
+    });
+    var heroSnap = document.getElementById('snap-hero');
+    if (!heroSnap && page) {
+      heroSnap = document.createElement('div');
+      heroSnap.className = 'snap-point';
+      heroSnap.id = 'snap-hero';
+      heroSnap.setAttribute('aria-hidden', 'true');
+      page.insertBefore(heroSnap, page.firstChild);
+    }
+  }
+
+  function wrapSectionsOnce() {
+    if (!afterHero || sectionsWrapped) return;
+    SECTIONS.forEach(function (sec) {
+      var shell = document.createElement('div');
+      shell.className = 'section-shell';
+      shell.id = 'shell-' + sec.id;
+      shell.dataset.section = sec.id;
+      var inner = document.createElement('div');
+      inner.className = 'section-inner';
+      inner.id = 'inner-' + sec.id;
+      shell.appendChild(inner);
+      afterHero.appendChild(shell);
+    });
+    var nodes = Array.prototype.slice.call(afterHero.children);
+    nodes.forEach(function (node) {
+      if (node.classList.contains('section-shell') || node.classList.contains('snap-point')) return;
+      var st = node.getAttribute('style') || '';
+      if (!node.dataset.baseStyle) node.dataset.baseStyle = st;
+      var top = parsePxProp(node.dataset.baseStyle, 'top');
+      if (top == null) {
+        // keep as direct child (shouldn't happen)
+        return;
+      }
+      var si = sectionIndexForTop(top);
+      var sec = SECTIONS[si];
+      var inner = document.getElementById('inner-' + sec.id);
+      // Rebase top to section-local coordinates
+      var localTop = top - sec.start;
+      node.style.top = localTop + 'px';
+      node.dataset.baseStyle = node.dataset.baseStyle.replace(
+        /(?:^|;\s*)top:-?\d+(?:\.\d+)?px/,
+        function (m) { return m.replace(/top:-?\d+(?:\.\d+)?px/, 'top:' + localTop + 'px'); }
+      );
+      // If replace failed to match (weird), force
+      if (parsePxProp(node.dataset.baseStyle, 'top') !== localTop) {
+        node.dataset.baseStyle = node.dataset.baseStyle.replace(/top:-?\d+(?:\.\d+)?px/, 'top:' + localTop + 'px');
+      }
+      inner.appendChild(node);
+    });
+    sectionsWrapped = true;
+  }
+
+  function applySectionLayout() {
+    if (!afterHero) return 0;
+    wrapSectionsOnce();
+    var layoutStarts = [];
+    var acc = 0;
+    SECTIONS.forEach(function (sec, i) {
+      layoutStarts[i] = acc;
+      sectionOffsets[i] = acc - sec.start;
+      acc += sectionTargets[i];
+    });
+
+    SECTIONS.forEach(function (sec, i) {
+      var natural = sec.end - sec.start;
+      var target = sectionTargets[i];
+      var k = sectionScales[i];
+      var shell = document.getElementById('shell-' + sec.id);
+      var inner = document.getElementById('inner-' + sec.id);
+      if (!shell || !inner) return;
+      shell.style.top = layoutStarts[i] + 'px';
+      shell.style.height = target + 'px';
+      inner.style.height = natural + 'px';
+      if (k < 0.999) {
+        inner.style.transform = 'scale(' + k + ')';
+        inner.style.width = '1440px';
+      } else {
+        inner.style.transform = 'none';
+        inner.style.width = '1440px';
+      }
+
+      // Stretch full-bleed backgrounds inside this section to the natural height
+      // (they scale with the inner). For short sections, stretch to target via
+      // an extra shell background.
+      var shellBg = shell.querySelector(':scope > .section-shell-bg');
+      if (!shellBg) {
+        shellBg = document.createElement('div');
+        shellBg.className = 'section-shell-bg';
+        shellBg.setAttribute('aria-hidden', 'true');
+        shell.insertBefore(shellBg, inner);
+      }
+      // Infer fill color from known bands
+      var fill = null;
+      if (sec.id === 'directions' || sec.id === 'reports' || sec.id === 'connect') fill = '#2F2D24';
+      if (sec.id === 'contacts') fill = '#C0EAE8';
+      if (sec.id === 'tasks' || sec.id === 'achievements' || sec.id === 'team') fill = '#FCFBF4';
+      shellBg.style.cssText = 'position:absolute;left:0;top:0;width:1440px;height:' + target + 'px;background:' + (fill || 'transparent') + ';pointer-events:none;z-index:0;';
+      inner.style.zIndex = '1';
+
+      // Make original full-bleed bg nodes cover the natural band
+      if (sec.bg) {
+        var bg = inner.querySelector(sec.bg) || document.querySelector(sec.bg);
+        if (bg && inner.contains(bg)) {
+          bg.style.top = '0px';
+          bg.style.left = '0px';
+          bg.style.width = '1440px';
+          bg.style.height = natural + 'px';
+        }
+      }
+      inner.querySelectorAll('[data-band="' + sec.id + '"]').forEach(function (el) {
+        el.style.top = '0px';
+        el.style.left = '0px';
+        el.style.width = '1440px';
+        el.style.height = natural + 'px';
+      });
+
+      var snap = document.getElementById('snap-' + sec.id);
+      if (snap) {
+        snap.style.top = layoutStarts[i] + 'px';
+        snap.style.height = target + 'px';
+      }
+    });
+    return acc;
+  }
+
   function fit() {
     var cw = document.documentElement.clientWidth || window.innerWidth;
     var ch = window.innerHeight || document.documentElement.clientHeight;
-    // Always match viewport width: scale down on mobile, scale up on >1440
-    // so large screens (1920/2560) have no cream/white side letterboxing.
     var s = cw / 1440;
     var topnav = document.getElementById('topnav');
     var mobile = cw <= 900;
-    var availH = mobile ? Math.max(0, ch - 56) : ch;
-    // First block fills the visible viewport under the scale=vw/1440 model.
-    var heroEnd = Math.max(HERO_BASE, Math.ceil(availH / s));
+    var headerPx = mobile ? 56 : Math.round(94 * s);
+    var availH = Math.max(320, ch - headerPx);
+    var vhDesign = Math.ceil(availH / s);
+    var heroEnd = Math.max(HERO_BASE, Math.ceil(ch / s));
     document.documentElement.style.setProperty('--hero-end', heroEnd + 'px');
-    var pageH = heroEnd + AFTER_H;
+    ensureSnapPoints();
+    if (document.getElementById('snap-hero')) {
+      document.getElementById('snap-hero').style.top = '0px';
+      document.getElementById('snap-hero').style.height = heroEnd + 'px';
+    }
+    SECTIONS.forEach(function (sec, i) {
+      var natural = sec.end - sec.start;
+      var target = vhDesign;
+      sectionTargets[i] = target;
+      sectionScales[i] = natural > target ? (target / natural) : 1;
+      sectionExtras[i] = target - natural;
+    });
+    var afterH = applySectionLayout();
+    if (afterHero) afterHero.style.height = afterH + 'px';
+    var pageH = heroEnd + afterH;
     page.style.height = pageH + 'px';
     page.style.transformOrigin = 'top left';
     page.style.transform = 'scale(' + s + ')';
     page.style.marginLeft = '0';
     stage.style.height = Math.ceil(pageH * s) + 'px';
+    document.documentElement.classList.add('canvas-snap');
     if (topnav) {
       topnav.style.transform = 'scale(' + s + ')';
       topnav.style.left = '0';
     }
     if (!mobile) {
-      document.documentElement.style.scrollPaddingTop = Math.round(94 * s) + 'px';
+      document.documentElement.style.scrollPaddingTop = headerPx + 'px';
     } else {
       document.documentElement.style.scrollPaddingTop = '';
     }
